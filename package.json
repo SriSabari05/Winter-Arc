@@ -1,7 +1,7 @@
 {
-  "name": "winter-arc-app",
-  "version": "1.0.5",
-  "description": "Winter Arc - Ink & Signal: Open Source Habit, Financial & Journal Tracker for Android",
+  "name": "arc-app",
+  "version": "2.0.0",
+  "description": "ARC: Open Source Habit, Financial & Journal Tracker for Android",
   "main": "index.js",
   "scripts": {
     "sync": "npx cap sync android",
@@ -9,7 +9,7 @@
     "open:android": "npx cap open android"
   },
   "keywords": [
-    "winter-arc",
+    "arc",
     "habit-tracker",
     "discipline",
     "android",
@@ -17,7 +17,7 @@
     "apk",
     "capacitor"
   ],
-  "author": "Winter Arc Community",
+  "author": "ARC Community",
   "license": "MIT",
   "dependencies": {
     "@capacitor/android": "^7.0.1",

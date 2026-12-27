@@ -4,5 +4,8 @@
     <string name="title_activity_main">Arc</string>
     <string name="package_name">com.winterarc.inksignal</string>
     <string name="custom_url_scheme">com.winterarc.inksignal</string>
+    <string name="widget_dial_label">ARC · Day &amp; Streak</string>
+    <string name="widget_bill_label">ARC · Daily Spending Bill</string>
+    <string name="widget_protocol_label">ARC · Habits &amp; Hydration</string>
 </resources>
 
