@@ -1,5 +1,6 @@
 {
-  "version": "2.0.0",
-  "notes": "Complete Alpine Precision redesign: editable top bar, redesigned Today precision dial, Daily/Weekly/Monthly spending bill, focus timer, unified Log, and 3 native Android home screen widgets.",
-  "url": "https://raw.githubusercontent.com/SriSabari05/Winter-Arc/main/ARC%20updated.html"
+  "version": "2.1.0",
+  "notes": "Ticket expense layout, Spend/Income category icon cards, Meal type/time icons, Google Gemini Coach, Weekly task points, and Completed Sessions archive.",
+  "apkUrl": "https://github.com/SriSabari05/Winter-Arc/raw/main/release/arc-v2.1.0.apk",
+  "url": "https://github.com/SriSabari05/Winter-Arc/raw/main/release/arc-v2.1.0.apk"
 }

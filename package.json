@@ -1,6 +1,6 @@
 {
   "name": "arc-app",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "ARC: Open Source Habit, Financial & Journal Tracker for Android",
   "main": "index.js",
   "scripts": {

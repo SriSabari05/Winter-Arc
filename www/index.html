@@ -741,21 +741,75 @@
       font-weight: 600;
       white-space: nowrap;
     }
-    .exp-fab {
-      position: fixed;
-      right: 20px;
-      bottom: calc(82px + env(safe-area-inset-bottom, 0px));
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      border: 0;
-      background: var(--exp-blue);
-      color: #fff;
+    .exp-fab:active { transform: scale(.94); }
+
+    /* Category & Meal Icon Cards */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .cat-card {
+      border: 1px solid var(--bd);
+      background: var(--bg);
+      color: var(--tx);
+      border-radius: 12px;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: transform .1s, border-color .15s, background .15s;
+    }
+    .cat-card:active { transform: scale(.95); }
+    .cat-card.act {
+      border-color: var(--ac);
+      background: var(--acs);
+    }
+    .cat-ico {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
       display: grid;
       place-items: center;
-      box-shadow: 0 6px 16px rgba(0, 106, 246, .35);
-      cursor: pointer;
-      z-index: 15;
+      flex: none;
+    }
+    .cat-nm {
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.1;
+      text-align: center;
+    }
+    .pts-bars {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+      align-items: end;
+    }
+    .pts-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 600;
+    }
+    .pts-track {
+      width: 100%;
+      height: 54px;
+      background: var(--sf2);
+      border-radius: 6px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .pts-track i {
+      display: block;
+      width: 100%;
+      border-radius: 6px;
     }
   </style>
 </head>
@@ -809,7 +863,7 @@
   <nav id="nav"></nav>
 
 <script>
-const APP_VERSION = "2.0.0";
+const APP_VERSION = "2.1.0";
 const UPDATE_URL = "https://raw.githubusercontent.com/SriSabari05/Winter-Arc/main/version.json";
 const PAL = ["#D95D39", "#287D56", "#2E6F9E", "#B87A14", "#7C6BA8", "#5B7C70"];
 const BASE = [
@@ -823,6 +877,11 @@ const BASE = [
 
 let START = "2026-09-22", END = "2026-12-05", TOTAL = 75, NAME = "75-Day Arc", BRAND = "ARC", CUR = "₹", H = BASE;
 const CATS = ["Food", "Transport", "Rent", "Bills", "Health", "Shopping", "Learning", "Fun", "Savings", "Stocks/MF", "Gold/Crypto", "Salary", "Freelance", "Other"];
+const CATS_BY_TYPE = {
+  Expense: ["Food", "Transport", "Rent", "Bills", "Health", "Shopping", "Learning", "Fun", "Other"],
+  Income: ["Salary", "Freelance", "Business", "Bonus", "Gift", "Refund", "Interest", "Other"],
+  Investment: ["Savings", "Stocks/MF", "SIP", "Gold/Crypto", "Other"]
+};
 const RANKS = [[0, "SNOWFLAKE"], [100, "FROSTBITE"], [300, "ICE WALKER"], [700, "BLIZZARD"], [1400, "GLACIER"], [2500, "ARCTIC LEGEND"]];
 const TPL = {
   "Morning Intent": ["Top 3 goals today", "Affirmation", "3 things I'm grateful for", "Energy level (1-5)"],
@@ -932,8 +991,9 @@ function applyCfg() {
   S.pr = S.pr || {};
   S.rl = S.rl || {};
   S.aiChat = Array.isArray(S.aiChat) ? S.aiChat.slice(-40) : [];
-  S.aiCfg = S.aiCfg || { url: "", key: "", model: "gpt-4o-mini" };
+  S.aiCfg = S.aiCfg || { key: "", model: "gemini-2.5-flash" };
   S.aiHide = S.aiHide || "";
+  S.completedSessions = Array.isArray(S.completedSessions) ? S.completedSessions : [];
   S.mcap = S.mcap || 25000;
   S.dcap = S.dcap || 1200;
   S.zoom = Math.max(80, Math.min(120, S.zoom || 100));
@@ -958,6 +1018,40 @@ function applyCfg() {
     const j = S.j[d];
     if (j && j.tpl) S.j[d] = { mood: j.mood, t: { [j.tpl]: { f: j.f } }, u: Date.now() };
   });
+  archiveIfCompleted();
+}
+
+function sessionPoints(s0, e0) {
+  let pts = 0;
+  for (let d = s0; d <= e0; d = add(d, 1)) {
+    const p = (S.pr[d] || []).filter(z => z.d).length;
+    pts += doneDueN(d) * 25 + p * 15;
+  }
+  return pts;
+}
+
+function archiveIfCompleted(force) {
+  const t = today();
+  if (!force && t <= END) return false;
+  const sid = START + "|" + END + "|" + NAME;
+  if ((S.completedSessions || []).some(x => x.id === sid)) return false;
+  let pd = 0;
+  for (let d = START; d <= END; d = add(d, 1)) {
+    if (perfectDay(d)) pd++;
+  }
+  const bs = Math.max(0, ...H.map(h => streak(h.id)));
+  S.completedSessions.unshift({
+    id: sid,
+    name: NAME,
+    start: START,
+    end: END,
+    totalDays: TOTAL,
+    perfectDays: pd,
+    points: sessionPoints(START, END),
+    bestStreak: bs,
+    completedAt: t
+  });
+  return true;
 }
 
 function save() {
@@ -1398,6 +1492,47 @@ function aiLocalReply(qRaw) {
   ].join("\n");
 }
 
+const CAT_META = {
+  Food: { col: "#D95D39", bg: "rgba(217,93,57,.14)", svg: "M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3v7" },
+  Transport: { col: "#2E6F9E", bg: "rgba(46,111,158,.14)", svg: "M5 17h14v-5l-2-5H7l-2 5v5zM7 17v2M17 17v2M7.5 14.5h.01M16.5 14.5h.01" },
+  Rent: { col: "#7C6BA8", bg: "rgba(124,107,168,.14)", svg: "M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" },
+  Bills: { col: "#B87A14", bg: "rgba(184,122,20,.14)", svg: "M13 2L3 14h9l-1 8 10-12h-9l1-8z" },
+  Health: { col: "#287D56", bg: "rgba(40,125,86,.14)", svg: "M22 12h-4l-3 9L9 3l-3 9H2" },
+  Shopping: { col: "#9A5B8A", bg: "rgba(154,91,138,.14)", svg: "M6 7h12l-1 13H7L6 7zM9 7V5a3 3 0 0 1 6 0v2" },
+  Learning: { col: "#2E6F9E", bg: "rgba(46,111,158,.14)", svg: "M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4h16v16H4z" },
+  Fun: { col: "#D95D39", bg: "rgba(217,93,57,.14)", svg: "M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.1-1.01z" },
+  Salary: { col: "#287D56", bg: "rgba(40,125,86,.14)", svg: "M2 7h20v10H2zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z" },
+  Freelance: { col: "#2E6F9E", bg: "rgba(46,111,158,.14)", svg: "M4 5h16v11H4zM2 19h20" },
+  Business: { col: "#7C6BA8", bg: "rgba(124,107,168,.14)", svg: "M3 7h18v12H3zM8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" },
+  Bonus: { col: "#B87A14", bg: "rgba(184,122,20,.14)", svg: "M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.1-1.01z" },
+  Gift: { col: "#D95D39", bg: "rgba(217,93,57,.14)", svg: "M20 12v8H4v-8M2 7h20v5H2zM12 22V7" },
+  Refund: { col: "#5B7C70", bg: "rgba(91,124,112,.14)", svg: "M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5" },
+  Interest: { col: "#287D56", bg: "rgba(40,125,86,.14)", svg: "M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" },
+  Savings: { col: "#287D56", bg: "rgba(40,125,86,.14)", svg: "M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z" },
+  "Stocks/MF": { col: "#2E6F9E", bg: "rgba(46,111,158,.14)", svg: "M3 17l6-6 4 4 8-8M17 7h4v4" },
+  SIP: { col: "#7C6BA8", bg: "rgba(124,107,168,.14)", svg: "M12 20V10M18 20V4M6 20v-4" },
+  "Gold/Crypto": { col: "#B87A14", bg: "rgba(184,122,20,.14)", svg: "M12 2l7 10-7 10-7-10z" },
+  Other: { col: "#78756E", bg: "rgba(120,117,110,.14)", svg: "M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 8v8M8 12h8" }
+};
+const MEAL_TYPES = [
+  { id: "Food", col: "#D95D39", bg: "rgba(217,93,57,.14)", svg: "M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3v7" },
+  { id: "Beverage", label: "Drink", col: "#2E6F9E", bg: "rgba(46,111,158,.14)", svg: "M17 8h1a4 4 0 1 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8zM6 2v3M10 2v3M14 2v3" },
+  { id: "Snack", col: "#7C6BA8", bg: "rgba(124,107,168,.14)", svg: "M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5" }
+];
+const MEAL_TIMES = [
+  { id: "Morning", col: "#B87A14", bg: "rgba(184,122,20,.14)", svg: "M12 3v2M5.6 5.6l1.4 1.4M18.4 5.6l-1.4 1.4M3 14h18M8 14a4 4 0 0 1 8 0" },
+  { id: "Lunch", col: "#287D56", bg: "rgba(40,125,86,.14)", svg: "M12 2v2M12 20v2M2 12h2M20 12h2M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z" },
+  { id: "Evening", col: "#D95D39", bg: "rgba(217,93,57,.14)", svg: "M17 18a5 5 0 0 0-10 0M12 9V2M2 18h20" },
+  { id: "Dinner", col: "#7C6BA8", bg: "rgba(124,107,168,.14)", svg: "M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" },
+  { id: "Snack Time", col: "#5B7C70", bg: "rgba(91,124,112,.14)", svg: "M12 6v6l4 2M12 2a10 10 0 1 0 10 10 10 10 0 0 0-10-10z" }
+];
+function iconBadge(m) {
+  return `<span class="cat-ico" style="background:${m.bg};color:${m.col}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${m.svg}"/></svg></span>`;
+}
+const catBadge = name => iconBadge(CAT_META[name] || CAT_META.Other);
+const mealTypeBadge = id => iconBadge(MEAL_TYPES.find(x => x.id === id) || MEAL_TYPES[0]);
+const mealTimeBadge = id => iconBadge(MEAL_TIMES.find(x => x.id === id) || MEAL_TIMES[0]);
+
 async function aiSend(text) {
   const q = (text || "").trim();
   if (!q) return;
@@ -1409,24 +1544,25 @@ async function aiSend(text) {
 
   let reply = "";
   const cfg = S.aiCfg || {};
-  if (cfg.key && cfg.url) {
+  if (cfg.key) {
     try {
       const snap = aiSnapshot();
-      const sys = "You are ARC Coach, a concise, practical personal habit/spending/meal/water assistant. Give brief bulleted feedback and one concrete next action. User data: " + JSON.stringify({
+      const mod = cfg.model || "gemini-2.5-flash";
+      const sys = "You are Google Gemini Coach inside ARC. Give concise bulleted feedback and one concrete next action using this user snapshot: " + JSON.stringify({
         date: snap.t, score: snap.score, protocolsToday: snap.dnN + "/" + snap.totN, avg7: snap.avg7 + "%",
         weakest: snap.weak ? snap.weak.n + " (" + snap.weak.r7 + "%)" : null,
         todaySpend: snap.tdExp, dailyCap: snap.dcap, monthSpend: snap.moExp, monthCap: snap.mcap,
         topCategory: snap.topCat, mealsToday: snap.mealsToday, water: snap.water + "/8", weight: snap.wNow,
         prioritiesDone: snap.prDone + "/" + snap.pr.length, warnings: snap.warns
       });
-      const res = await fetch(cfg.url, {
+      const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(mod) + ":generateContent?key=" + encodeURIComponent(cfg.key), {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + cfg.key },
-        body: JSON.stringify({ model: cfg.model || "gpt-4o-mini", messages: [{ role: "system", content: sys }, { role: "user", content: q }], max_tokens: 320 })
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ parts: [{ text: sys + "\n\nUser: " + q }] }] })
       });
       if (res.ok) {
         const data = await res.json();
-        reply = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || "";
+        reply = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text) || "";
       }
     } catch (_) {}
   }
@@ -1572,7 +1708,7 @@ const views = {
     const aiCard = S.aiHide === t ? "" : `<div class="card" style="padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-color:var(--bd)">
       <div style="flex:1;min-width:0;cursor:pointer" data-a="ai">
         <div style="display:flex;align-items:center;gap:8px">
-          <span class="lbl" style="color:var(--ac)">ARC Coach</span>
+          <span class="lbl" style="color:var(--ac)">✦ Gemini Coach</span>
           <span class="mono" style="font-size:10px;font-weight:700;color:${aiSnap.score >= 75 ? "var(--ok)" : aiSnap.score >= 45 ? "var(--tx)" : "var(--ac)"}">${aiSnap.score}/100 · ${aiSnap.status}</span>
         </div>
         <div style="font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px">${esc(aiSnap.tip)}</div>
@@ -1587,80 +1723,113 @@ const views = {
   },
 
   money() {
-    const t = today(), d = V.rd || t, rc = V.rc || "all", wk = rc == "week", mo = rc == "month", dy = rc == "day";
-    const from = mo ? d.slice(0, 8) + "01" : wk ? mon(d) : dy ? d : "0000-01-01";
-    const to = mo ? iso(new Date(+d.slice(0, 4), +d.slice(5, 7), 0)) : wk ? add(from, 6) : dy ? d : "9999-12-31";
+    const t = today(), d = V.rd || t, rc = V.rc || "day", wk = rc == "week", mo = rc == "month", all = rc == "all";
+    const from = all ? "0000-01-01" : mo ? d.slice(0, 8) + "01" : wk ? mon(d) : d;
+    const to = all ? "9999-12-31" : mo ? iso(new Date(+d.slice(0, 4), +d.slice(5, 7), 0)) : wk ? add(from, 6) : d;
     const sg = x => x.t == "Income" ? x.a : -x.a;
     const sm = (L, ty) => L.filter(x => x.t == ty).reduce((a, x) => a + x.a, 0);
-    const bal = (S.ob || 0) + S.tx.reduce((a, x) => a + sg(x), 0);
-    const L = S.tx.filter(x => x.d >= from && x.d <= to);
-    const inc = sm(L, "Income"), ex = sm(L, "Expense") + sm(L, "Investment");
+    const before = f => (S.ob || 0) + S.tx.filter(x => x.d < f).reduce((a, x) => a + sg(x), 0);
+    const bal = before("9999-12-31"), L = S.tx.filter(x => x.d >= from && x.d <= to);
+    const inc = sm(L, "Income"), ex = sm(L, "Expense"), inv = sm(L, "Investment"), open = all ? (S.ob || 0) : before(from), close = open + inc - ex - inv;
 
-    const icIncome = `<svg class="exp-stat-ico" width="37" height="36" viewBox="0 0 37 36" fill="none"><path d="M0 18a18.19 18 0 1 0 36.38 0A18.19 18 0 1 0 0 18z" fill="#6FCF97" fill-opacity=".15"/><path d="M18.19 11v14M22.23 21l-4.04 4M14.15 21l4.04 4" stroke="#6FCF97" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-    const icExpense = `<svg class="exp-stat-ico" width="37" height="36" viewBox="0 0 37 36" fill="none"><path d="M.38 18a18.19 18 0 1 0 36.38 0A18.19 18 0 1 0 .38 18z" fill="#EB5757" fill-opacity=".15"/><path d="M18.57 25V11M14.53 15l4.04-4M22.61 15l-4.04-4" stroke="#EB5757" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-    const catIcon = c => {
-      const k = (c || "").toLowerCase();
-      if (k.includes("food") || k.includes("meal")) return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>`;
-      if (k.includes("trans") || k.includes("travel")) return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 17h14v-5l-2-5H7l-2 5v5zM7 17v2M17 17v2"/><circle cx="7.5" cy="14.5" r="1"/><circle cx="16.5" cy="14.5" r="1"/></svg>`;
-      if (k.includes("health") || k.includes("med")) return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>`;
-      if (k.includes("bill") || k.includes("util")) return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>`;
-      if (k.includes("salary") || k.includes("inc") || k.includes("inv")) return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg>`;
-      return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>`;
-    };
+    const pf = all ? null : mo ? iso(new Date(+d.slice(0, 4), +d.slice(5, 7) - 2, 1)) : add(from, wk ? -7 : -1);
+    const pt = all ? null : mo ? iso(new Date(+d.slice(0, 4), +d.slice(5, 7) - 1, 0)) : add(from, -1);
+    const pe = pf ? sm(S.tx.filter(x => x.d >= pf && x.d <= pt), "Expense") : 0;
+    const chg = !all && pe ? Math.round((ex - pe) / pe * 100) : null;
 
-    const totalBal = `<div class="exp-card exp-bal" data-a="eb">
-      <div class="exp-over">Total Balance</div>
-      <div class="exp-bal-val">${m(bal)}</div>
-    </div>
-    ${V.eb ? `<div class="exp-card" style="padding:12px;margin-bottom:8px">
-      <div class="exp-over" style="margin-bottom:6px">Set Opening Balance</div>
-      <div style="display:flex;gap:8px"><input id="ob" type="number" inputmode="decimal" placeholder="${CUR} 0" style="margin:0"><button class="exp-pill act" style="padding:0 14px" data-a="sb">Set</button></div>
-    </div>` : ""}`;
+    const cat = {}; L.filter(x => x.t == "Expense").forEach(x => cat[x.c] = (cat[x.c] || 0) + x.a);
+    const catList = Object.entries(cat).sort((a, b) => b[1] - a);
+    const expItems = L.filter(x => x.t == "Expense");
 
-    const statsRow = `<div class="exp-grid">
-      <div class="exp-card exp-stat">
-        ${icIncome}
-        <div>
-          <div class="exp-over">Total Income</div>
-          <div class="exp-stat-val">${m(inc)}</div>
+    const icIncome = `<svg class="exp-stat-ico" width="32" height="32" viewBox="0 0 37 36" fill="none"><path d="M0 18a18.19 18 0 1 0 36.38 0A18.19 18 0 1 0 0 18z" fill="#6FCF97" fill-opacity=".15"/><path d="M18.19 11v14M22.23 21l-4.04 4M14.15 21l4.04 4" stroke="#6FCF97" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const icExpense = `<svg class="exp-stat-ico" width="32" height="32" viewBox="0 0 37 36" fill="none"><path d="M.38 18a18.19 18 0 1 0 36.38 0A18.19 18 0 1 0 .38 18z" fill="#EB5757" fill-opacity=".15"/><path d="M18.57 25V11M14.53 15l4.04-4M22.61 15l-4.04-4" stroke="#EB5757" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+    const topSummary = `<div class="expenso" style="margin-bottom:0;padding-bottom:8px;min-height:0">
+      <div class="exp-card exp-bal" style="height:104px" data-a="eb">
+        <div class="exp-over">Total Balance (Tap to Edit)</div>
+        <div class="exp-bal-val" style="margin-top:8px">${m(bal)}</div>
+      </div>
+      ${V.eb ? `<div class="exp-card" style="padding:12px;margin-bottom:8px">
+        <div class="exp-over" style="margin-bottom:6px">Set Actual Balance</div>
+        <div style="display:flex;gap:8px"><input id="ob" type="number" inputmode="decimal" placeholder="${CUR} 0" style="margin:0"><button class="exp-pill act" style="padding:0 14px" data-a="sb">Set</button></div>
+      </div>` : ""}
+      <div class="exp-grid" style="margin-bottom:10px">
+        <div class="exp-card exp-stat" style="height:104px">
+          ${icIncome}
+          <div>
+            <div class="exp-over">Income</div>
+            <div class="exp-stat-val" style="margin-top:4px;color:var(--exp-inc)">+${m(inc)}</div>
+          </div>
+        </div>
+        <div class="exp-card exp-stat" style="height:104px">
+          ${icExpense}
+          <div>
+            <div class="exp-over">Spend</div>
+            <div class="exp-stat-val" style="margin-top:4px;color:var(--exp-exp)">−${m(ex)}</div>
+          </div>
         </div>
       </div>
-      <div class="exp-card exp-stat">
-        ${icExpense}
-        <div>
-          <div class="exp-over">Total Expense</div>
-          <div class="exp-stat-val">${m(ex)}</div>
+    </div>`;
+
+    const segPeriod = `<div class="seg">
+      ${[["day", "Daily"], ["week", "Weekly"], ["month", "Monthly"], ["all", "All"]].map(([k, n]) => `<button class="${rc == k ? "act" : ""}" data-a="rc" data-id="${k}">${n}</button>`).join("")}
+    </div>`;
+
+    const sawTop = `<svg class="bill-edge" viewBox="0 0 360 8" preserveAspectRatio="none"><path d="M0 8 L9 0 L18 8 L27 0 L36 8 L45 0 L54 8 L63 0 L72 8 L81 0 L90 8 L99 0 L108 8 L117 0 L126 8 L135 0 L144 8 L153 0 L162 8 L171 0 L180 8 L189 0 L198 8 L207 0 L216 8 L225 0 L234 8 L243 0 L252 8 L261 0 L270 8 L279 0 L288 8 L297 0 L306 8 L315 0 L324 8 L333 0 L342 8 L351 0 L360 8 Z" fill="var(--sf)" stroke="var(--bd)" stroke-width="1"/></svg>`;
+    const sawBot = `<svg class="bill-edge" viewBox="0 0 360 8" preserveAspectRatio="none"><path d="M0 0 L9 8 L18 0 L27 8 L36 0 L45 8 L54 0 L63 8 L72 0 L81 8 L90 0 L99 8 L108 0 L117 8 L126 0 L135 8 L144 0 L153 8 L162 0 L171 8 L180 0 L189 8 L198 0 L207 8 L216 0 L225 8 L234 0 L243 8 L252 0 L261 8 L270 0 L279 8 L288 0 L297 8 L306 0 L315 8 L324 0 L333 8 L342 0 L351 8 L360 0 Z" fill="var(--sf)" stroke="var(--bd)" stroke-width="1"/></svg>`;
+    const periodLabel = all ? "ALL ENTRIES" : mo ? from.slice(0, 7) : wk ? from.slice(5) + " → " + to.slice(5) : (from === t ? from + " · TODAY" : from);
+
+    const ticket = `<div class="bill-wrap">
+      ${sawTop}
+      <div class="bill-body">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div class="lbl">ARC EXPENSE TICKET</div>
+            <div class="mono" style="font-size:12px;font-weight:700;margin-top:2px">${all ? "FULL" : mo ? "MONTHLY" : wk ? "WEEKLY" : "DAILY"} TICKET · ${periodLabel}</div>
+          </div>
+          <div style="display:flex;gap:4px">
+            ${!all ? `<button class="step-btn" data-a="rs" data-id="-1">‹</button><button class="step-btn" data-a="rs" data-id="1">›</button>` : ""}
+            <button class="ghost" data-a="qadd" data-id="expense">+ Entry</button>
+          </div>
+        </div>
+        <div class="bill-div"></div>
+        <div class="bill-row" style="padding:0 0 4px"><span class="lbl">ITEM / SUBCATEGORY</span><span class="lbl">AMOUNT</span></div>
+        ${L.length ? L.slice().reverse().map(x => `<div class="bill-row" style="gap:6px">
+          <span class="left" style="cursor:pointer" data-a="edtx" data-id="${x.id}"><span class="nm">${esc(x.n || x.c)}</span><span class="cat">[${esc(x.c)}]</span></span>
+          <span class="amt" style="color:${x.t == "Income" ? "var(--ok)" : x.t == "Investment" ? "var(--ice)" : "var(--tx)"}">${x.t == "Income" ? "+" : "−"}${m(x.a)}</span>
+          <button class="del-x" data-a="del" data-id="${x.id}" title="Delete">×</button>
+        </div>`).join("") : `<div class="mono" style="font-size:11px;color:var(--mu);text-align:center;padding:12px 0">NO TRANSACTIONS ON THIS TICKET</div>`}
+        ${catList.length ? `<div class="bill-div"></div>` + catList.map(([c, v]) => {
+          const w = Math.round(v / Math.max(1, ex) * 100);
+          return `<div style="display:flex;align-items:center;gap:8px;margin:4px 0" class="mono">
+            <span style="width:74px;font-size:10px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c).toUpperCase()}</span>
+            <div class="bar-track" style="flex:1;height:4px"><div class="bar-fill" style="width:${w}%;background:var(--tx)"></div></div>
+            <span style="width:62px;text-align:right;font-size:10px">${m(v)}</span>
+          </div>`;
+        }).join("") : ""}
+        <div class="bill-div"></div>
+        <div class="mono" style="font-size:11px;line-height:1.85">
+          <div style="display:flex;justify-content:space-between;color:var(--mu)"><span>OPENING BAL</span><span>${m(open)}</span></div>
+          ${inc > 0 ? `<div style="display:flex;justify-content:space-between;color:var(--ok)"><span>+ INCOME</span><span>+${m(inc)}</span></div>` : ""}
+          <div style="display:flex;justify-content:space-between;color:var(--no)"><span>− SPEND (${expItems.length} item${expItems.length == 1 ? "" : "s"})</span><span>−${m(ex)}</span></div>
+          ${inv > 0 ? `<div style="display:flex;justify-content:space-between;color:var(--ice)"><span>− INVESTED</span><span>−${m(inv)}</span></div>` : ""}
+          <div style="border-top:1px solid var(--bds);margin-top:6px;padding-top:6px;display:flex;justify-content:space-between;font-size:13px;font-weight:700"><span>CLOSING BAL</span><span>${m(close)}</span></div>
+          ${chg !== null ? `<div style="font-size:10px;margin-top:2px;color:${chg > 0 ? "var(--no)" : "var(--ok)"}">${chg >= 0 ? "▲" : "▼"} ${Math.abs(chg)}% VS PREVIOUS ${mo ? "MONTH" : wk ? "WEEK" : "DAY"}</div>` : ""}
         </div>
       </div>
+      ${sawBot}
     </div>`;
 
-    const hdr = `<div class="exp-hdr">
-      <span class="exp-hdr-t">Recent Transactions</span>
-      <div class="exp-pills">
-        ${[["all", "All"], ["day", "Day"], ["week", "Wk"], ["month", "Mo"]].map(([k, n]) => `<button class="exp-pill ${rc == k ? "act" : ""}" data-a="rc" data-id="${k}">${n}</button>`).join("")}
-        ${rc != "all" ? `<button class="exp-pill" data-a="rs" data-id="-1">‹</button><button class="exp-pill" data-a="rs" data-id="1">›</button>` : ""}
-        <button class="exp-pill" data-a="rpo">Bills</button>
-      </div>
+    const repBar = `<div class="card" style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center">
+      <div><div style="font-size:13px;font-weight:600">Repeating Bills &amp; Income</div><div class="lbl" style="margin-top:2px">${(S.rec || []).filter(r => r.on).length} active on autopilot</div></div>
+      <button class="ghost" data-a="rpo">Manage</button>
     </div>`;
 
-    const list = L.length ? L.slice().reverse().map(x => `<div class="exp-card exp-row" data-a="edtx" data-id="${x.id}">
-      <div class="exp-ico-box">${catIcon(x.c)}</div>
-      <div class="exp-row-mid">
-        <div class="exp-row-nm">${esc(x.n || x.c)}</div>
-        <div class="exp-row-cat">${esc(x.c)} · ${x.d}</div>
-      </div>
-      <div class="exp-row-amt" style="color:${x.t == "Income" ? "var(--exp-inc)" : "var(--exp-exp)"}">${x.t == "Income" ? "+" : "−"}${m(x.a)}</div>
-      <button class="del-x" data-a="del" data-id="${x.id}" title="Delete">×</button>
-    </div>`).join("") : `<div class="exp-card" style="padding:32px 16px;text-align:center">
-      <div style="font-size:15px;font-weight:600;margin-bottom:4px">No Transactions Yet!</div>
-      <div style="font-size:12px;color:var(--exp-mu)">Tap + to add your first income or expense.</div>
-    </div>`;
-
-    const fab = `<button class="exp-fab" data-a="qadd" data-id="expense" title="Add Transaction">
+    const fab = `<button class="exp-fab" data-a="qadd" data-id="expense" title="Add Spend or Income">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
     </button>`;
 
-    return `<div class="expenso">${totalBal}${statsRow}${hdr}${list}${fab}</div>`;
+    return topSummary + segPeriod + ticket + repBar + fab;
   },
 
   log() {
@@ -1685,22 +1854,26 @@ const views = {
           <span class="lbl">${V.ef ? "Edit Meal Entry" : "Log Food, Drink or Snack"}</span>
           ${V.ef ? `<button class="ghost" data-a="cxf">Cancel</button>` : ""}
         </div>
-        <div class="seg" style="margin-bottom:10px">${[["Food", "Food"], ["Beverage", "Drink"], ["Snack", "Snack"]].map(([k, n]) => `<button class="${(V.ft || "Food") == k ? "act" : ""}" data-a="ft" data-id="${k}">${n}</button>`).join("")}</div>
+        <div class="cat-grid" style="grid-template-columns:repeat(3,1fr)">${MEAL_TYPES.map(mt => `<button class="cat-card ${(V.ft || "Food") == mt.id ? "act" : ""}" data-a="ft" data-id="${mt.id}">${iconBadge(mt)}<span class="cat-nm">${mt.label || mt.id}</span></button>`).join("")}</div>
+        <div class="lbl" style="margin-bottom:6px">Meal Time</div>
+        <div class="cat-grid" style="grid-template-columns:repeat(5,1fr)">${MEAL_TIMES.map(tm => `<button class="cat-card ${(V.fm || "Morning") == tm.id ? "act" : ""}" data-a="fmt" data-id="${tm.id}">${iconBadge(tm)}<span class="cat-nm">${tm.id}</span></button>`).join("")}</div>
         ${recent.length ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">${recent.map(n => `<button class="ghost" data-a="qf" data-id="${esc(n)}">${esc(n).slice(0, 16)}</button>`).join("")}</div>` : ""}
         <input id="fn" placeholder="Item (e.g. Oats, Coffee, Eggs)" value="${V.ef ? esc(((FD.find(x => x.id == V.ef)) || {}).n || "") : ""}">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
           <input id="fq" placeholder="Quantity (1 bowl)" value="${V.ef ? esc(((FD.find(x => x.id == V.ef)) || {}).q || "") : ""}">
-          <select id="fm">${["Breakfast", "Lunch", "Dinner", "Snack time", "Anytime"].map(x => `<option ${V.ef && ((FD.find(y => y.id == V.ef)) || {}).m == x ? "selected" : ""}>${x}</option>`).join("")}</select>
+          <select id="fm">${["Morning", "Lunch", "Evening", "Dinner", "Snack Time"].map(x => `<option ${(V.fm || (V.ef && ((FD.find(y => y.id == V.ef)) || {}).m)) == x ? "selected" : ""}>${x}</option>`).join("")}</select>
         </div>
         <input id="fe" type="date" value="${V.ef ? ((FD.find(x => x.id == V.ef)) || {}).d || t : t}">
         <button class="btn" data-a="addfd">${V.ef ? "Update Meal" : "Save Meal"}</button>
       </div>
       <div class="seg">${[["day", "Today"], ["week", "This Week"]].map(([k, n]) => `<button class="${(V.fc || "day") == k ? "act" : ""}" data-a="fc" data-id="${k}">${n}</button>`).join("")}</div>
       <div class="list-box">${L.slice().reverse().map(x => `<div class="lrow">
+        ${mealTypeBadge(x.t)}
         <div class="lrow-main" data-a="edfd" data-id="${x.id}">
           <div class="lrow-t">${esc(x.n)}${x.q ? " · " + esc(x.q) : ""}</div>
           <div class="lrow-s">${x.d} · ${esc(x.m)} · ${esc(x.t)}</div>
         </div>
+        ${mealTimeBadge(x.m)}
         <button class="del-x" data-a="delfd" data-id="${x.id}">×</button>
       </div>`).join("") || `<div style="padding:16px;text-align:center" class="lbl">No meals logged</div>`}</div>`;
     }
@@ -1725,22 +1898,8 @@ const views = {
   },
 
   prog() {
-    const ps = V.ps || "rev", t = today(), d0 = Math.max(dayN(t), 1), s = stats(), pd = Object.keys(S.h).filter(d => perfectDay(d)).length;
-    const sw = `<div class="seg">${[["rev", "Review"], ["map", "75-Day Map"], ["sheet", "Master Sheet"]].map(([k, n]) => `<button class="${ps == k ? "act" : ""}" data-a="ps" data-id="${k}">${n}</button>`).join("")}</div>`;
-
-    if (ps === "map") {
-      return sw + `<div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;font-weight:600">Challenge Consistency Map</span><span class="lbl">${pd}/${TOTAL} perfect</span></div>
-        <div class="heat15">${Array.from({ length: TOTAL }, (_, i) => `<i style="background:${stCol(add(START, i), d0, i + 1)}"></i>`).join("")}</div>
-        <div class="lbl" style="text-transform:none"><span style="color:var(--ok)">●</span> perfect · <span style="color:var(--ac)">●</span> partial · <span style="color:var(--no)">●</span> missed · <span style="color:var(--ice)">●</span> holiday</div>
-      </div>
-      <div class="grid2">
-        <div class="wcard"><span class="lbl">Best Streak</span><div class="mono" style="font-size:26px;font-weight:700;margin-top:4px">${s.bs}d</div></div>
-        <div class="wcard"><span class="lbl">Perfect Days</span><div class="mono" style="font-size:26px;font-weight:700;margin-top:4px">${pd}</div></div>
-        <div class="wcard"><span class="lbl">Holidays Used</span><div class="mono" style="font-size:26px;font-weight:700;margin-top:4px">${Object.keys(S.hol).length}</div></div>
-        <div class="wcard"><span class="lbl">Journal Days</span><div class="mono" style="font-size:26px;font-weight:700;margin-top:4px">${s.jd}</div></div>
-      </div>`;
-    }
+    const ps = V.ps || "rev", t = today(), dn = Math.max(dayN(t), 1), s = stats(), pd = Object.keys(S.h).filter(d => perfectDay(d)).length;
+    const sw = `<div class="seg">${[["rev", "Review"], ["sheet", "Master Sheet"]].map(([k, n]) => `<button class="${ps == k ? "act" : ""}" data-a="ps" data-id="${k}">${n}</button>`).join("")}</div>`;
 
     if (ps === "sheet") {
       const ph = V.mh || H[0].id, n = Math.min(Math.max(dayN(t), 1), TOTAL);
@@ -1759,19 +1918,65 @@ const views = {
     }
 
     const ws = V.rwk || curWeek(), I = weekStats(ws), wi = I.wi, mi = moodInsight(), R0 = S.wr[ws] || {};
-    const pc = wi.T ? Math.min(100, Math.round(wi.sc / wi.T * 100)) : 0, rng = ws.slice(5) + " → " + add(ws, 6).slice(5);
+    const rng = ws.slice(5) + " → " + add(ws, 6).slice(5);
     const l14 = Array.from({ length: 14 }, (_, i) => add(t, i - 13));
-    return sw + `<div class="card">
+    const wkDays = Array.from({ length: 7 }, (_, i) => add(ws, i));
+    const wkPts = wkDays.map(d => {
+      const pDone = (S.pr[d] || []).filter(z => z.d).length;
+      return doneDueN(d) * 25 + pDone * 15;
+    });
+    const wkTotal = wkPts.reduce((a, b) => a + b, 0);
+    const wkMax = Math.max(1, wkDays.reduce((a, d) => a + dueN(d) * 25 + 45, 0));
+    const wkPct = Math.min(100, Math.round(wkTotal / wkMax * 100));
+    const rk = RANKS.slice().reverse().find(r => wkTotal >= r[0]) || RANKS[0];
+    const doneSess = S.completedSessions || [];
+
+    const sessionHdr = `<div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div class="lbl">Active Session</div>
+          <div style="font-size:18px;font-weight:700;margin-top:2px">${esc(NAME)}</div>
+          <div class="mono" style="font-size:11px;color:var(--mu);margin-top:2px">${START} → ${END} · Day ${Math.min(dn, TOTAL)}/${TOTAL}</div>
+        </div>
+        <button class="ghost" data-a="archsess">Archive</button>
+      </div>
+    </div>`;
+
+    const ptsCard = `<div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
         <div style="display:flex;align-items:center;gap:6px"><button class="step-btn" data-a="rwn" data-id="-1">‹</button><span class="mono" style="font-size:12px;font-weight:700">${rng}</span><button class="step-btn" data-a="rwn" data-id="1">›</button></div>
-        <button class="ghost" data-a="shr">Share Card</button>
+        <span class="badge-ok">${rk[1]}</span>
       </div>
       <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px">
-        <span class="mono" style="font-size:24px;font-weight:700">${wi.sc} <span style="font-size:12px;color:var(--mu);font-weight:500">/ ${wi.T} pts</span></span>
-        <span class="lbl">${I.perf} perfect day${I.perf == 1 ? "" : "s"}</span>
+        <span class="mono" style="font-size:24px;font-weight:700">${wkTotal} <span style="font-size:12px;color:var(--mu);font-weight:500">/ ${wkMax} pts</span></span>
+        <button class="ghost" data-a="shr">Share Card</button>
       </div>
-      <div class="bar-track"><div class="bar-fill" style="width:${pc}%;background:var(--ok)"></div></div>
-    </div>
+      <div class="lbl" style="text-transform:none;margin-bottom:8px">+25 pts per protocol · +15 pts per priority · ${I.perf} perfect day${I.perf == 1 ? "" : "s"}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${wkPct}%;background:var(--ok)"></div></div>
+      <div class="pts-bars">
+        ${wkPts.map((p, i) => `<div class="pts-col">
+          <span class="mono" style="font-size:9.5px;color:var(--mu)">${p}</span>
+          <div class="pts-track"><i style="height:${Math.min(100, Math.round(p / Math.max(1, ...wkPts, 100) * 100))}%;background:${wkDays[i] === t ? "var(--ac)" : "var(--ok)"}"></i></div>
+          <span style="color:${wkDays[i] === t ? "var(--ac)" : "var(--mu)"}">${"MTWTFSS"[i]}</span>
+        </div>`).join("")}
+      </div>
+    </div>`;
+
+    const compCard = `<div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <span class="lbl">Completed Sessions</span>
+        <span class="lbl">${doneSess.length}</span>
+      </div>
+      ${doneSess.length ? doneSess.map(cs => `<div style="padding:8px 0;border-top:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-size:13px;font-weight:600">${esc(cs.name)}</div>
+          <div class="mono" style="font-size:10.5px;color:var(--mu)">${cs.start} → ${cs.end} · ${cs.perfectDays}/${cs.totalDays} perfect</div>
+        </div>
+        <span class="mono" style="font-size:12px;font-weight:700;color:var(--ok)">${cs.points} pts</span>
+      </div>`).join("") : `<div style="font-size:12px;color:var(--mu)">Sessions automatically archive here once ${END} completes (or tap Archive).</div>`}
+    </div>`;
+
+    return sw + sessionHdr + ptsCard + compCard + `
     <div class="card">
       <div class="lbl" style="margin-bottom:10px">Habits This Week</div>
       ${I.per.map(x => `<div style="margin-bottom:8px">
@@ -1832,22 +2037,30 @@ function renderOv() {
     const tabs = `<div class="seg">${[["expense", "Spend / Money"], ["meal", "Meal"], ["weight", "Weight"]].map(([k, n]) => `<button class="${cp == k ? "act" : ""}" data-a="cpt" data-id="${k}">${n}</button>`).join("")}</div>`;
     let body = "";
     if (cp === "expense") {
-      body = `<div class="cap-swap"><div class="seg" style="margin-bottom:10px">${[["Expense", "Expense"], ["Income", "Income"], ["Investment", "Invest"]].map(([k, n]) => `<button class="${V.tt == k ? "act" : ""}" data-a="tt" data-id="${k}">${n}</button>`).join("")}</div>
+      const subCats = CATS_BY_TYPE[V.tt] || CATS;
+      const curCat = tx ? tx.c : (subCats.includes(V.cCat) ? V.cCat : subCats[0]);
+      body = `<div class="cap-swap"><div class="seg" style="margin-bottom:10px">${[["Expense", "Spend"], ["Income", "Income"], ["Investment", "Invest"]].map(([k, n]) => `<button class="${V.tt == k ? "act" : ""}" data-a="tt" data-id="${k}">${n}</button>`).join("")}</div>
       <input class="mono" id="amt" type="number" inputmode="decimal" placeholder="${CUR} 0.00" value="${tx ? tx.a : (V.cAmt || "")}" style="font-size:22px;font-weight:700">
+      <div class="lbl" style="margin-bottom:6px">${V.tt == "Income" ? "Income" : V.tt == "Investment" ? "Investment" : "Spend"} Category</div>
+      <div class="cat-grid">${subCats.map(c => `<button class="cat-card ${curCat == c ? "act" : ""}" data-a="subcat" data-id="${esc(c)}">${catBadge(c)}<span class="cat-nm">${esc(c)}</span></button>`).join("")}</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-        <select id="cat">${CATS.map(c => `<option ${(tx ? tx.c : V.cCat) == c ? "selected" : ""}>${c}</option>`).join("")}</select>
-        <input id="note" placeholder="Note (e.g. Coffee)" value="${tx ? esc(tx.n || "") : esc(V.cNote || "")}">
+        <select id="cat">${subCats.map(c => `<option ${curCat == c ? "selected" : ""}>${c}</option>`).join("")}</select>
+        <input id="note" placeholder="Note (e.g. ${V.tt == "Income" ? "Salary" : "Coffee"})" value="${tx ? esc(tx.n || "") : esc(V.cNote || "")}">
       </div>
       <input id="ed" type="date" value="${tx ? tx.d : t}">
-      <button class="btn btn-ac" data-a="addtx">${tx ? "Update Entry" : "Save to Bill"}</button></div>`;
+      <button class="btn btn-ac" data-a="addtx">${tx ? "Update Entry" : "Save to Ticket"}</button></div>`;
     } else if (cp === "meal") {
       const recent = [...new Set((S.fd || []).slice().reverse().map(x => x.n))].slice(0, 6);
-      body = `<div class="cap-swap"><div class="seg" style="margin-bottom:10px">${[["Food", "Food"], ["Beverage", "Drink"], ["Snack", "Snack"]].map(([k, n]) => `<button class="${(V.ft || "Food") == k ? "act" : ""}" data-a="ft" data-id="${k}">${n}</button>`).join("")}</div>
+      body = `<div class="cap-swap">
+      <div class="lbl" style="margin-bottom:6px">Meal Type</div>
+      <div class="cat-grid" style="grid-template-columns:repeat(3,1fr)">${MEAL_TYPES.map(mt => `<button class="cat-card ${(V.ft || "Food") == mt.id ? "act" : ""}" data-a="ft" data-id="${mt.id}">${iconBadge(mt)}<span class="cat-nm">${mt.label || mt.id}</span></button>`).join("")}</div>
+      <div class="lbl" style="margin-bottom:6px">Meal Time</div>
+      <div class="cat-grid" style="grid-template-columns:repeat(5,1fr)">${MEAL_TIMES.map(tm => `<button class="cat-card ${(V.fm || "Morning") == tm.id ? "act" : ""}" data-a="fmt" data-id="${tm.id}">${iconBadge(tm)}<span class="cat-nm">${tm.id}</span></button>`).join("")}</div>
       ${recent.length ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">${recent.map(n => `<button class="ghost" data-a="qf" data-id="${esc(n)}">${esc(n).slice(0, 16)}</button>`).join("")}</div>` : ""}
       <input id="fn" placeholder="What did you have?" value="${esc(V.cFn || "")}">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
         <input id="fq" placeholder="Qty (e.g. 200g)" value="${esc(V.cFq || "")}">
-        <select id="fm">${["Breakfast", "Lunch", "Dinner", "Snack time", "Anytime"].map(x => `<option>${x}</option>`).join("")}</select>
+        <select id="fm">${["Morning", "Lunch", "Evening", "Dinner", "Snack Time"].map(x => `<option ${(V.fm || "Morning") == x ? "selected" : ""}>${x}</option>`).join("")}</select>
       </div>
       <input id="fe" type="date" value="${t}">
       <button class="btn btn-ac" data-a="addfd">Log Meal</button></div>`;
@@ -1869,7 +2082,7 @@ function renderOv() {
       </div>
       <div class="mi" data-a="th"><span>Theme</span><span class="lbl">${(S.th || "light").toUpperCase()}</span></div>
       <div class="mi" data-a="cfo"><span>Habits, Budget Caps &amp; Currency</span><span class="lbl">${H.length} habits →</span></div>
-      <div class="mi" data-a="ai"><span>ARC Coach (AI Assistant)</span><span class="lbl">${S.aiCfg && S.aiCfg.key ? "LIVE API" : "OFFLINE"} →</span></div>
+      <div class="mi" data-a="ai"><span>✦ Google Gemini Coach</span><span class="lbl">${S.aiCfg && S.aiCfg.key ? "CONNECTED" : "OFFLINE"} →</span></div>
       <div class="mi" data-a="rm"><span>Notifications &amp; Custom Alerts</span><span class="lbl">${S.rem.filter(r => r.on).length} on →</span></div>
       <div class="mi" data-a="exp"><span>Export Excel Report (.xlsx)</span><span class="lbl">Multi-sheet</span></div>
       <div class="mi" data-a="bk"><span>Backup Data (JSON)</span><span class="lbl">Offline</span></div>
@@ -1925,7 +2138,7 @@ function renderOv() {
     const chips = ["Daily Review", "Spending Audit", "Weakest Habit", "Meal & Water Guide", "7-Day Plan"];
     const cfg = S.aiCfg || {};
     const cfgOpen = !!V.aiCfgOpen;
-    setBox("ARC Coach", cfg.key && cfg.url ? "Live AI + Local Data" : "Offline Local Engine", `
+    setBox("✦ Google Gemini Coach", cfg.key ? "Connected to Gemini" : "Offline Preview · Connect Gemini", `
       <div class="card" style="padding:11px 12px;margin-bottom:10px;background:var(--bg)">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
           <span class="lbl">Today's Snapshot</span>
@@ -1938,25 +2151,23 @@ function renderOv() {
         ${chips.map(c => `<button class="ghost" data-a="aiq" data-id="${esc(c)}">${esc(c)}</button>`).join("")}
       </div>
       <div class="ai-msgs" id="aimsgs">
-        ${msgs.length ? msgs.map(x => `<div class="ai-msg ${x.r}">${esc(x.t)}</div>`).join("") : `<div class="ai-msg a">Ask me about your habits, daily/monthly spending, meals, water, weight, mood, or priorities. Everything runs locally on your device.</div>`}
-        ${V.aiBusy ? `<div class="ai-msg a" style="color:var(--mu)">Analyzing your entries…</div>` : ""}
+        ${msgs.length ? msgs.map(x => `<div class="ai-msg ${x.r}">${esc(x.t)}</div>`).join("") : `<div class="ai-msg a">Ask me about your habits, spending, meals, water, or weekly points. Tap "Connect Gemini" below to link your Google Gemini API key.</div>`}
+        ${V.aiBusy ? `<div class="ai-msg a" style="color:var(--mu)">Thinking…</div>` : ""}
       </div>
       <div class="ai-inp">
-        <input id="ai-in" placeholder="Ask ARC Coach…" value="${esc(V.aiDraft || "")}">
+        <input id="ai-in" placeholder="Ask Google Gemini Coach…" value="${esc(V.aiDraft || "")}">
         <button class="btn btn-ac" style="width:auto;padding:10px 14px;flex:none" data-a="aisend">Send</button>
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
-        <button class="ghost" data-a="aicfg">${cfgOpen ? "Hide API Key" : "Optional Live AI API"}</button>
+        <button class="ghost" data-a="aicfg">${cfgOpen ? "Hide Gemini Setup" : (cfg.key ? "✓ Gemini Connected" : "⚙ Connect Gemini")}</button>
         ${msgs.length ? `<button class="ghost" data-a="aiclr" style="color:var(--no)">Clear Chat</button>` : ""}
       </div>
       ${cfgOpen ? `<div class="card" style="margin-top:10px;padding:11px 12px;background:var(--bg)">
-        <div class="lbl">OpenAI-Compatible Endpoint URL</div>
-        <input id="ai-url" placeholder="https://api.openai.com/v1/chat/completions" value="${esc(cfg.url || "")}">
-        <div class="lbl">Model</div>
-        <input id="ai-mod" placeholder="gpt-4o-mini" value="${esc(cfg.model || "gpt-4o-mini")}">
-        <div class="lbl">API Key (stored locally only)</div>
-        <input id="ai-key" type="password" placeholder="sk-..." value="${esc(cfg.key || "")}">
-        <button class="btn" data-a="aisavecfg">Save API Settings</button>
+        <div class="lbl">Google Gemini Model</div>
+        <input id="ai-mod" placeholder="gemini-2.5-flash" value="${esc(cfg.model || "gemini-2.5-flash")}">
+        <div class="lbl">Gemini API Key (stored locally only)</div>
+        <input id="ai-key" type="password" placeholder="AIza..." value="${esc(cfg.key || "")}">
+        <button class="btn" data-a="aisavecfg">Save Gemini Connection</button>
       </div>` : ""}
     `);
   } else if (V.sh === "hp") {
@@ -2046,12 +2257,12 @@ function renderOv() {
       <button class="ghost" style="width:100%;margin-top:10px;padding:10px" data-a="ics">Export to Phone Calendar (.ics)</button>
     `);
   } else if (V.sh === "up") {
-    setBox("ARC v" + APP_VERSION, "App Updates", `
-      <div class="lbl">Update Link (version.json)</div>
+    setBox("ARC v" + APP_VERSION, "App Updates (GitHub)", `
+      <div class="lbl">GitHub Update Manifest (version.json)</div>
       <input id="uu" value="${esc(S.uurl || UPDATE_URL)}">
       <div class="lbl" style="margin-bottom:10px;text-transform:none">${S.ulc ? "Last checked " + new Date(S.ulc).toLocaleString() : "Not checked yet"}</div>
-      ${V.upd ? `<button class="btn btn-ac" style="margin-bottom:8px" data-a="uap">Install v${esc(V.upd.version)}</button>` : ""}
-      <button class="btn" data-a="uck">Check for Updates</button>
+      ${V.upd ? `<div class="card" style="padding:10px 12px;margin-bottom:10px;background:var(--oks);border-color:var(--ok)"><div style="font-size:13px;font-weight:700">v${esc(V.upd.version)} available</div><div style="font-size:11.5px;color:var(--mu);margin-top:3px">${esc(V.upd.notes || "")}</div></div><button class="btn btn-ac" style="margin-bottom:8px" data-a="uap">Download &amp; Install v${esc(V.upd.version)} APK</button>` : ""}
+      <button class="btn" data-a="uck">Check GitHub for Updates</button>
     `);
   }
 }
@@ -2283,7 +2494,8 @@ document.addEventListener("click", e => {
   else if (a == "ap") { const v = g("np").value.trim(); if (!v) return; (S.pr[today()] = S.pr[today()] || []).push({ t: v, d: false }); save(); }
   else if (a == "tp") { const z = S.pr[today()][+id]; z.d = !z.d; buzz(12); save(); }
   else if (a == "dp") { S.pr[today()].splice(+id, 1); save(); }
-  else if (a == "tt") V.tt = id;
+  else if (a == "tt") { V.tt = id; const sc = CATS_BY_TYPE[id]; if (sc && !sc.includes(V.cCat)) V.cCat = sc[0]; }
+  else if (a == "subcat") { V.cCat = id; const el = g("cat"); if (el) el.value = id; }
   else if (a == "edtx") { const tx = S.tx.find(q => q.id == id); if (tx) { V.em = tx.id; V.tt = tx.t; V.cap = "expense"; V.sh = "capture"; } }
   else if (a == "del") { S.tx = S.tx.filter(t => t.id != id); save(); }
   else if (a == "addtx") {
@@ -2431,12 +2643,23 @@ document.addEventListener("click", e => {
   else if (a == "aiclr") { S.aiChat = []; save(); renderOv(); toast("Chat cleared"); return; }
   else if (a == "aicfg") { V.aiCfgOpen = !V.aiCfgOpen; renderOv(); return; }
   else if (a == "aisavecfg") {
-    S.aiCfg = { url: (g("ai-url").value || "").trim(), model: (g("ai-mod").value || "gpt-4o-mini").trim(), key: (g("ai-key").value || "").trim() };
-    save(); V.aiCfgOpen = false; renderOv(); toast(S.aiCfg.key ? "Live AI API saved" : "Using offline Coach"); return;
+    S.aiCfg = { model: (g("ai-mod").value || "gemini-2.5-flash").trim(), key: (g("ai-key").value || "").trim() };
+    save(); V.aiCfgOpen = false; renderOv(); toast(S.aiCfg.key ? "Google Gemini connected" : "Using offline preview"); return;
+  }
+  else if (a == "fmt") { V.fm = id; if (g("fm")) g("fm").value = id; }
+  else if (a == "archsess") {
+    if (archiveIfCompleted(true)) { save(); toast("Session archived to Completed list"); }
+    else toast("Session already archived");
   }
   else if (a == "rdel") { S.rem = S.rem.filter(x => x.id != id); save(); toast("Alert removed"); }
   else if (a == "ics") { (async () => { if (await saveFile("ARC_reminders.ics", new TextEncoder().encode(icsText()).buffer)) toast("Reminders exported"); })(); return; }
   else if (a == "up") V.sh = "up";
+  else if (a == "uap") {
+    const apk = (V.upd && (V.upd.apkUrl || V.upd.url)) || "https://github.com/SriSabari05/Winter-Arc/raw/main/arc.apk";
+    window.open(apk, "_blank");
+    toast("Downloading APK from GitHub…");
+    return;
+  }
   else if (a == "ulat") V.updDismiss = true;
   else if (a == "uck") { S.uurl = g("uu").value.trim(); save(); checkUpdate(true); return; }
   else if (a == "hr") V.hr = id;
