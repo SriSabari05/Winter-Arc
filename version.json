@@ -1,6 +1,6 @@
 {
-  "version": "2.1.0",
-  "notes": "Ticket expense layout, Spend/Income category icon cards, Meal type/time icons, Google Gemini Coach, Weekly task points, and Completed Sessions archive.",
-  "apkUrl": "https://github.com/SriSabari05/Winter-Arc/raw/main/release/arc-v2.1.0.apk",
-  "url": "https://github.com/SriSabari05/Winter-Arc/raw/main/release/arc-v2.1.0.apk"
+  "version": "2.1.1",
+  "notes": "Fixed Google Gemini Coach model migration & live error diagnostics.",
+  "apkUrl": "https://github.com/SriSabari05/Winter-Arc/raw/main/release/arc-v2.1.1.apk",
+  "url": "https://github.com/SriSabari05/Winter-Arc/raw/main/release/arc-v2.1.1.apk"
 }
