@@ -1,6 +1,6 @@
 {
-  "version": "2.1.1",
-  "notes": "Fixed Google Gemini Coach model migration & live error diagnostics.",
-  "apkUrl": "https://github.com/SriSabari05/Winter-Arc/raw/main/release/arc-v2.1.1.apk",
-  "url": "https://github.com/SriSabari05/Winter-Arc/raw/main/release/arc-v2.1.1.apk"
+  "version": "2.2.0",
+  "notes": "iOS Liquid Glass transparent UI, full-page 3D flipping Diary Log, and unified Quick Capture (+).",
+  "apkUrl": "https://github.com/SriSabari05/Winter-Arc/raw/main/release/arc-v2.2.0.apk",
+  "url": "https://github.com/SriSabari05/Winter-Arc/raw/main/release/arc-v2.2.0.apk"
 }

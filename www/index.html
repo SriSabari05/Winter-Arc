@@ -16,63 +16,75 @@
     :root,
     :root[data-theme="light"],
     :root:not([data-theme]) {
-      --bg: #F5F4EF;
-      --sf: #FFFFFF;
-      --sf2: #ECEAE2;
-      --bd: #E0DDD3;
-      --bds: #C9C5B8;
-      --tx: #151513;
-      --mu: #706E65;
-      --ft: #A3A095;
-      --ac: #D95D39;
-      --acs: rgba(217, 93, 57, 0.11);
-      --ok: #287D56;
-      --oks: rgba(40, 125, 86, 0.12);
-      --ice: #2E6F9E;
-      --ices: rgba(46, 111, 158, 0.12);
-      --warn: #B87A14;
-      --no: #C93B3B;
-      --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --bg: linear-gradient(155deg, #EEF3FF 0%, #F7EFF7 48%, #EEF7F4 100%);
+      --bg-solid: #EEF3FF;
+      --sf: rgba(255, 255, 255, 0.62);
+      --sf2: rgba(118, 118, 128, 0.12);
+      --bd: rgba(255, 255, 255, 0.72);
+      --bds: rgba(60, 60, 67, 0.18);
+      --tx: #000000;
+      --mu: rgba(28, 28, 30, 0.60);
+      --ft: rgba(28, 28, 30, 0.36);
+      --ac: #007AFF;
+      --acs: rgba(0, 122, 255, 0.12);
+      --ok: #34C759;
+      --oks: rgba(52, 199, 89, 0.14);
+      --ice: #30B0C7;
+      --ices: rgba(48, 176, 199, 0.14);
+      --warn: #FF9F0A;
+      --no: #FF3B30;
+      --diary-paper: rgba(255, 252, 244, 0.88);
+      --diary-line: rgba(120, 145, 185, 0.22);
+      --diary-margin: rgba(255, 94, 58, 0.28);
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
     }
 
     :root[data-theme="dark"] {
-      --bg: #101110;
-      --sf: #181917;
-      --sf2: #222320;
-      --bd: #2B2C28;
-      --bds: #3E403A;
-      --tx: #F2F1EC;
-      --mu: #9A988E;
-      --ft: #626058;
-      --ac: #E66D49;
-      --acs: rgba(230, 109, 73, 0.15);
-      --ok: #46A77A;
-      --oks: rgba(70, 167, 122, 0.16);
-      --ice: #5BA3D6;
-      --ices: rgba(91, 163, 214, 0.16);
-      --warn: #DDA036;
-      --no: #E05C5C;
+      --bg: linear-gradient(155deg, #0D1322 0%, #14111D 52%, #0C1816 100%);
+      --bg-solid: #0D1322;
+      --sf: rgba(34, 34, 38, 0.58);
+      --sf2: rgba(118, 118, 128, 0.24);
+      --bd: rgba(255, 255, 255, 0.16);
+      --bds: rgba(255, 255, 255, 0.24);
+      --tx: #FFFFFF;
+      --mu: rgba(235, 235, 245, 0.62);
+      --ft: rgba(235, 235, 245, 0.36);
+      --ac: #0A84FF;
+      --acs: rgba(10, 132, 255, 0.18);
+      --ok: #30D158;
+      --oks: rgba(48, 209, 88, 0.16);
+      --ice: #40CBE0;
+      --ices: rgba(64, 203, 224, 0.16);
+      --warn: #FF9F0A;
+      --no: #FF453A;
+      --diary-paper: rgba(26, 26, 30, 0.84);
+      --diary-line: rgba(140, 160, 200, 0.16);
+      --diary-margin: rgba(255, 105, 71, 0.32);
     }
 
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme]) {
-        --bg: #101110;
-        --sf: #181917;
-        --sf2: #222320;
-        --bd: #2B2C28;
-        --bds: #3E403A;
-        --tx: #F2F1EC;
-        --mu: #9A988E;
-        --ft: #626058;
-        --ac: #E66D49;
-        --acs: rgba(230, 109, 73, 0.15);
-        --ok: #46A77A;
-        --oks: rgba(70, 167, 122, 0.16);
-        --ice: #5BA3D6;
-        --ices: rgba(91, 163, 214, 0.16);
-        --warn: #DDA036;
-        --no: #E05C5C;
+        --bg: linear-gradient(155deg, #0D1322 0%, #14111D 52%, #0C1816 100%);
+        --bg-solid: #0D1322;
+        --sf: rgba(34, 34, 38, 0.58);
+        --sf2: rgba(118, 118, 128, 0.24);
+        --bd: rgba(255, 255, 255, 0.16);
+        --bds: rgba(255, 255, 255, 0.24);
+        --tx: #FFFFFF;
+        --mu: rgba(235, 235, 245, 0.62);
+        --ft: rgba(235, 235, 245, 0.36);
+        --ac: #0A84FF;
+        --acs: rgba(10, 132, 255, 0.18);
+        --ok: #30D158;
+        --oks: rgba(48, 209, 88, 0.16);
+        --ice: #40CBE0;
+        --ices: rgba(64, 203, 224, 0.16);
+        --warn: #FF9F0A;
+        --no: #FF453A;
+        --diary-paper: rgba(26, 26, 30, 0.84);
+        --diary-line: rgba(140, 160, 200, 0.16);
+        --diary-margin: rgba(255, 105, 71, 0.32);
       }
     }
 
@@ -249,13 +261,16 @@
       background: var(--ice);
     }
 
-    /* Shared Surfaces & Controls */
+    /* Shared Surfaces & Controls (iOS Liquid Glass) */
     .card {
       background: var(--sf);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
       border: 1px solid var(--bd);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 16px;
       margin-bottom: 14px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, .05);
     }
 
     .lbl {
@@ -1546,6 +1561,129 @@
       width: 100%;
       border-radius: 6px;
     }
+
+    /* Full-Page Diary + True 180° 3D Page Turn */
+    .diary-stage {
+      perspective: 1600px;
+      margin-bottom: 12px;
+    }
+    .diary-stack {
+      position: relative;
+      min-height: 520px;
+      transform-style: preserve-3d;
+    }
+    .diary-book {
+      position: relative;
+      background: var(--diary-paper);
+      backdrop-filter: blur(24px) saturate(170%);
+      -webkit-backdrop-filter: blur(24px) saturate(170%);
+      border: 1px solid var(--bd);
+      border-radius: 20px;
+      min-height: 520px;
+      padding: 14px 16px 18px 42px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .09), inset 16px 0 26px -18px rgba(0, 0, 0, .18);
+      transform-origin: left center;
+      backface-visibility: hidden;
+      overflow: hidden;
+    }
+    .diary-book::before {
+      content: "";
+      position: absolute;
+      left: 30px;
+      top: 0;
+      bottom: 0;
+      width: 1.5px;
+      background: var(--diary-margin);
+      pointer-events: none;
+    }
+    .diary-flip {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      transform-origin: left center;
+      backface-visibility: hidden;
+      pointer-events: none;
+    }
+    .diary-flip::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(0,0,0,.16) 0%, transparent 35%, rgba(255,255,255,.18) 85%, rgba(0,0,0,.12) 100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .diary-flip.flip-next { animation: fullFlipNext .62s cubic-bezier(.32, .05, .24, 1) forwards; }
+    .diary-flip.flip-next::after { animation: pageShade .62s ease-in-out forwards; }
+    .diary-flip.flip-prev { animation: fullFlipPrev .62s cubic-bezier(.32, .05, .24, 1) forwards; }
+    .diary-flip.flip-prev::after { animation: pageShade .62s ease-in-out forwards; }
+    @keyframes fullFlipNext {
+      0% { transform: rotateY(0deg); }
+      100% { transform: rotateY(-180deg); opacity: .92; }
+    }
+    @keyframes fullFlipPrev {
+      0% { transform: rotateY(-180deg); opacity: .92; }
+      100% { transform: rotateY(0deg); }
+    }
+    @keyframes pageShade {
+      0% { opacity: 0; }
+      50% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    .diary-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--diary-line);
+      margin-bottom: 6px;
+    }
+    .diary-entry-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--ac);
+      margin-top: 8px;
+    }
+    .diary-area {
+      width: 100%;
+      min-height: 86px;
+      border: 0;
+      background: repeating-linear-gradient(to bottom, transparent 0px, transparent 27px, var(--diary-line) 27px, var(--diary-line) 28px);
+      color: var(--tx);
+      font-family: Georgia, serif;
+      font-size: 14px;
+      line-height: 28px;
+      padding: 2px 0;
+      resize: none;
+      outline: none;
+    }
+    .diary-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--diary-line);
+    }
+    .diary-corner {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, transparent 50%, var(--acs) 50%);
+      border-top-left-radius: 8px;
+      cursor: pointer;
+    }
+    .page-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .page-strip::-webkit-scrollbar { display: none; }
   </style>
 </head>
 
@@ -1613,7 +1751,7 @@
   <nav id="nav"></nav>
 
   <script>
-    const APP_VERSION = "2.1.1";
+    const APP_VERSION = "2.2.0";
     const UPDATE_URL = "https://raw.githubusercontent.com/SriSabari05/Winter-Arc/main/version.json";
     const PAL = ["#D95D39", "#287D56", "#2E6F9E", "#B87A14", "#7C6BA8", "#5B7C70"];
     const BASE = [
@@ -1719,7 +1857,7 @@
       else document.documentElement.dataset.theme = th;
       const isDark = th === "dark" || (th === "auto" && matchMedia("(prefers-color-scheme:dark)").matches);
       const mc = document.querySelector('meta[name="theme-color"]');
-      if (mc) mc.setAttribute("content", isDark ? "#101110" : "#F5F4EF");
+      if (mc) mc.setAttribute("content", isDark ? "#0D1322" : "#EEF3FF");
       const z = (S.zoom || 100) / 100;
       const mv = document.getElementById("v");
       if (mv) mv.style.zoom = String(z);
@@ -2615,68 +2753,46 @@
       },
 
       log() {
-        const t = today(), sub = V.logSub || "journal";
-        const sw = `<div class="seg"><button class="${sub == "journal" ? "act" : ""}" data-a="lsub" data-id="journal">Reflection</button><button class="${sub == "body" ? "act" : ""}" data-a="lsub" data-id="body">Body &amp; Meals</button></div>`;
-        if (sub === "body") {
-          const d = V.fdd || t, wk = V.fc == "week", from = wk ? mon(d) : d, to = wk ? add(from, 6) : d;
-          const FD = S.fd || [], L = FD.filter(x => x.d >= from && x.d <= to), w = S.wt[t] || 0;
-          const recent = [...new Set(FD.slice().reverse().map(x => x.n))].slice(0, 6);
-          return sw + `<div class="grid2">
-        <div class="wcard">
-          <span class="lbl">Today's Weight</span>
-          <div style="display:flex;align-items:baseline;gap:6px;margin-top:6px"><input class="mono" data-w="${t}" value="${esc(S.w[t] || "")}" placeholder="72.0" style="margin:0;font-size:20px;font-weight:700;padding:6px 8px"><span class="lbl">kg</span></div>
+        const t = today();
+        const dates = Array.from({ length: 7 }, (_, i) => add(t, i - 6));
+        const d = V.jd && dates.includes(V.jd) ? V.jd : t;
+        const idx = dates.indexOf(d);
+        const renderDiaryBody = (day, editable) => {
+          const entry = S.j[day] || { mood: 2, t: {} };
+          const pageNum = Math.max(1, dayN(day));
+          const titles = Object.keys(entry.t && Object.keys(entry.t).length ? entry.t : { "Morning Intent": 1, "Evening Reflection": 1 });
+          return `
+            <div class="diary-hdr">
+              <div>
+                <div style="font-size:15px;font-weight:700">${day === t ? "Today · " + day : day}</div>
+                <div class="lbl" style="margin-top:2px">Page ${pageNum} · ${titles.length} entries</div>
+              </div>
+              ${editable ? `<select style="width:auto;margin:0;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:600" data-dmood="${day}">
+                ${ML.map((l, i) => `<option value="${i}" ${(entry.mood != null ? entry.mood : 2) == i ? "selected" : ""}>${l}</option>`).join("")}
+              </select>` : `<span class="badge-ok">${ML[entry.mood != null ? entry.mood : 2]}</span>`}
+            </div>
+            ${titles.map(tn => {
+              const val = (entry.t[tn] && entry.t[tn].f && (entry.t[tn].f[0] || Object.values(entry.t[tn].f).join("\n"))) || "";
+              return `<div class="diary-entry-lbl">${esc(tn)}</div>
+              <textarea class="diary-area" ${editable ? `data-dtxt="${day}|${esc(tn)}"` : "readonly"} placeholder="Write ${esc(tn).toLowerCase()}…">${esc(val)}</textarea>`;
+            }).join("")}
+            <div class="diary-foot">
+              <button class="ghost" ${idx <= 0 ? "disabled style='opacity:.4'" : ""} data-a="dturn" data-id="-1">‹ Prev</button>
+              <button class="ghost" style="border-color:var(--ac);color:var(--ac)" data-a="daddsec" data-id="${day}">+ Section</button>
+              <button class="ghost" ${idx >= dates.length - 1 ? "disabled style='opacity:.4'" : ""} data-a="dturn" data-id="1">Next ›</button>
+            </div>
+            <div class="diary-corner" data-a="dturn" data-id="${idx < dates.length - 1 ? 1 : -1}" title="Turn page"></div>
+          `;
+        };
+        return `<div class="page-strip">
+          ${dates.map((x, i) => `<button class="ghost" style="flex:none;${x === d ? "border-color:var(--ac);background:var(--acs);color:var(--ac)" : ""}" data-a="djump" data-id="${x}">P.${Math.max(1, dayN(x))} · ${x.slice(5)}</button>`).join("")}
         </div>
-        <div class="wcard">
-          <div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">Hydration</span><span class="mono" style="font-size:11px">${w}/8</span></div>
-          <div class="wbar" style="margin-top:10px">${Array.from({ length: 8 }, (_, i) => `<i class="${i < w ? "f" : ""}" data-a="wset" data-id="${i + 1}"></i>`).join("")}</div>
-        </div>
-      </div>
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-          <span class="lbl">${V.ef ? "Edit Meal Entry" : "Log Food, Drink or Snack"}</span>
-          ${V.ef ? `<button class="ghost" data-a="cxf">Cancel</button>` : ""}
-        </div>
-        <div class="cat-grid" style="grid-template-columns:repeat(3,1fr)">${MEAL_TYPES.map(mt => `<button class="cat-card ${(V.ft || "Food") == mt.id ? "act" : ""}" data-a="ft" data-id="${mt.id}">${iconBadge(mt)}<span class="cat-nm">${mt.label || mt.id}</span></button>`).join("")}</div>
-        <div class="lbl" style="margin-bottom:6px">Meal Time</div>
-        <div class="cat-grid" style="grid-template-columns:repeat(5,1fr)">${MEAL_TIMES.map(tm => `<button class="cat-card ${(V.fm || "Morning") == tm.id ? "act" : ""}" data-a="fmt" data-id="${tm.id}">${iconBadge(tm)}<span class="cat-nm">${tm.id}</span></button>`).join("")}</div>
-        ${recent.length ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">${recent.map(n => `<button class="ghost" data-a="qf" data-id="${esc(n)}">${esc(n).slice(0, 16)}</button>`).join("")}</div>` : ""}
-        <input id="fn" placeholder="Item (e.g. Oats, Coffee, Eggs)" value="${V.ef ? esc(((FD.find(x => x.id == V.ef)) || {}).n || "") : ""}">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-          <input id="fq" placeholder="Quantity (1 bowl)" value="${V.ef ? esc(((FD.find(x => x.id == V.ef)) || {}).q || "") : ""}">
-          <select id="fm">${["Morning", "Lunch", "Evening", "Dinner", "Snack Time"].map(x => `<option ${(V.fm || (V.ef && ((FD.find(y => y.id == V.ef)) || {}).m)) == x ? "selected" : ""}>${x}</option>`).join("")}</select>
-        </div>
-        <input id="fe" type="date" value="${V.ef ? ((FD.find(x => x.id == V.ef)) || {}).d || t : t}">
-        <button class="btn" data-a="addfd">${V.ef ? "Update Meal" : "Save Meal"}</button>
-      </div>
-      <div class="seg">${[["day", "Today"], ["week", "This Week"]].map(([k, n]) => `<button class="${(V.fc || "day") == k ? "act" : ""}" data-a="fc" data-id="${k}">${n}</button>`).join("")}</div>
-      <div class="list-box">${L.slice().reverse().map(x => `<div class="lrow">
-        ${mealTypeBadge(x.t)}
-        <div class="lrow-main" data-a="edfd" data-id="${x.id}">
-          <div class="lrow-t">${esc(x.n)}${x.q ? " · " + esc(x.q) : ""}</div>
-          <div class="lrow-s">${x.d} · ${esc(x.m)} · ${esc(x.t)}</div>
-        </div>
-        ${mealTimeBadge(x.m)}
-        <button class="del-x" data-a="delfd" data-id="${x.id}">×</button>
-      </div>`).join("") || `<div style="padding:16px;text-align:center" class="lbl">No meals logged</div>`}</div>`;
-        }
-
-        const d = V.jd || t, e = S.j[d] || { t: {} }, k = d + "|" + V.tpl, cur = (V.dr && V.dr[k]) || (e.t[V.tpl] || {}).f || {}, files = Object.keys(S.j).sort().reverse();
-        return sw + `<div class="dstrip">${Array.from({ length: 14 }, (_, i) => add(t, i - 13)).map(x => `<div class="dchip ${x == d ? "sel" : ""} ${S.j[x] ? "has" : ""}" data-a="jd" data-id="${x}"><small>${"SMTWTFS"[dt(x).getDay()]}</small><b>${x.slice(8)}</b><i></i></div>`).join("")}</div>
-    <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px">${Object.keys(TPL).map(n => `<button class="ghost" style="flex:none;${V.tpl == n ? "border-color:var(--ac);background:var(--acs);color:var(--ac)" : ""}" data-a="tpl" data-id="${n}">${n}</button>`).join("")}</div>
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span class="lbl">${V.tpl} · ${d}</span><span class="lbl">${e.t[V.tpl] ? "Written" : "Draft"}</span></div>
-      ${TPL[V.tpl].map((q, i) => `<div style="margin-top:10px"><div class="lbl" style="margin-bottom:4px">${pad(i + 1)} · ${esc(q)}</div><textarea data-q="${i}" rows="2" placeholder="Write here…">${esc(cur[i] || "")}</textarea></div>`).join("")}
-      <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--bd)">
-        <div style="display:flex;justify-content:space-between"><span class="lbl">Mood State</span><span class="lbl" style="color:${MC[V.mood]}">${ML[V.mood]}</span></div>
-        <div class="moods">${ML.map((l, i) => `<button class="mood-b ${V.mood == i ? "sel" : ""}" data-a="mood" data-id="${i}">${l}</button>`).join("")}</div>
-      </div>
-    </div>
-    <button class="btn" data-a="savej">Save Journal (${d})</button>
-    <div class="sec-hdr"><span class="lbl">Recent Journal Files</span></div>
-    <div class="list-box">${files.slice(0, 12).map(x => `<div class="lrow" data-a="jd" data-id="${x}">
-      <div class="lrow-main"><div class="lrow-t">${x}</div><div class="lrow-s">${esc(Object.keys(S.j[x].t).join(" · "))}</div></div>
-      <span class="badge-ok" style="background:var(--sf2);color:${MC[S.j[x].mood]}">${ML[S.j[x].mood]}</span>
-    </div>`).join("") || `<div style="padding:14px;text-align:center" class="lbl">No journal entries yet</div>`}</div>`;
+        <div class="diary-stage">
+          <div class="diary-stack">
+            <div class="diary-book">${renderDiaryBody(d, true)}</div>
+            ${V.dFlip ? `<div class="diary-book diary-flip ${V.dFlip.dir}">${renderDiaryBody(V.dFlip.day, false)}</div>` : ""}
+          </div>
+        </div>`;
       },
 
       prog() {
@@ -2816,7 +2932,7 @@
     `);
       } else if (V.sh === "capture") {
         const cp = V.cap || "expense", t = today(), tx = V.em ? S.tx.find(x => x.id == V.em) : null;
-        const tabs = `<div class="seg">${[["expense", "Spend / Money"], ["meal", "Meal"], ["weight", "Weight"]].map(([k, n]) => `<button class="${cp == k ? "act" : ""}" data-a="cpt" data-id="${k}">${n}</button>`).join("")}</div>`;
+        const tabs = `<div class="seg">${[["expense", "Spend"], ["meal", "Meal"], ["weight", "Weight"], ["priority", "Task"]].map(([k, n]) => `<button class="${cp == k ? "act" : ""}" data-a="cpt" data-id="${k}">${n}</button>`).join("")}</div>`;
         let body = "";
         if (cp === "expense") {
           const subCats = CATS_BY_TYPE[V.tt] || CATS;
@@ -2846,6 +2962,8 @@
       </div>
       <input id="fe" type="date" value="${t}">
       <button class="btn btn-ac" data-a="addfd">Log Meal</button></div>`;
+        } else if (cp === "priority") {
+          body = `<div class="cap-swap"><div class="lbl">New Priority Task</div><input id="qpri" placeholder="What matters most today?"><button class="btn btn-ac" data-a="aqpri">Add Priority</button></div>`;
         } else {
           body = `<div class="cap-swap"><div class="lbl">Today's Weight (kg)</div><input id="qwt" class="mono" type="number" step="0.1" value="${esc(S.w[t] || "")}" placeholder="72.4" style="font-size:22px;font-weight:700"><button class="btn btn-ac" data-a="sqwt">Update Weight</button></div>`;
         }
@@ -3287,6 +3405,26 @@
         else { S.tx.push({ id: Date.now(), ...o }); toast("Added to bill"); }
         V.cAmt = ""; V.cNote = ""; V.sh = null; save();
       }
+      else if (a == "aqpri") { const v = g("qpri").value.trim(); if (!v) return toast("Enter a priority"); (S.pr[today()] = S.pr[today()] || []).push({ t: v, d: false }); V.sh = null; save(); toast("Priority added"); }
+      else if (a == "dturn" || a == "djump") {
+        const t = today(), dates = Array.from({ length: 7 }, (_, i) => add(t, i - 6));
+        const curDay = V.jd && dates.includes(V.jd) ? V.jd : t, curIdx = dates.indexOf(curDay);
+        const nextIdx = a == "djump" ? dates.indexOf(id) : curIdx + (+id);
+        if (nextIdx >= 0 && nextIdx < dates.length && nextIdx !== curIdx && !V.dFlip) {
+          const dir = nextIdx > curIdx ? "flip-next" : "flip-prev";
+          V.dFlip = { dir, day: dir === "flip-next" ? curDay : dates[nextIdx] };
+          V.jd = dates[nextIdx];
+          render();
+          setTimeout(() => { V.dFlip = null; render(); }, 620);
+          return;
+        }
+      }
+      else if (a == "daddsec") {
+        const e = S.j[id] = S.j[id] || { mood: 2, t: {}, u: Date.now() };
+        const n = Object.keys(e.t).length + 1;
+        e.t["Note #" + n] = { f: { 0: "" } };
+        save();
+      }
       else if (a == "sqwt") { const v = g("qwt").value.trim(); if (!v) return toast("Enter weight"); S.w[today()] = v; V.sh = null; save(); toast("Weight updated"); }
       else if (a == "rc") V.rc = id;
       else if (a == "rs") { const b0 = V.rd || today(); V.rd = V.rc == "month" ? iso(new Date(+b0.slice(0, 4), +b0.slice(5, 7) - 1 + (+id), 1)) : add(b0, +id * (V.rc == "week" ? 7 : 1)); }
@@ -3462,7 +3600,25 @@
       render();
     });
 
+    document.addEventListener("input", e => {
+      if (e.target && e.target.dataset && e.target.dataset.dtxt) {
+        const [day, sec] = e.target.dataset.dtxt.split("|");
+        const entry = S.j[day] = S.j[day] || { mood: 2, t: {}, u: Date.now() };
+        entry.t[sec] = { f: { 0: e.target.value } };
+        entry.u = Date.now();
+        save();
+      }
+    });
+
     document.addEventListener("change", e => {
+      if (e.target.dataset.dmood) {
+        const day = e.target.dataset.dmood;
+        const entry = S.j[day] = S.j[day] || { mood: 2, t: {}, u: Date.now() };
+        entry.mood = +e.target.value;
+        entry.u = Date.now();
+        save();
+        return;
+      }
       if (e.target.dataset.hn) { const h = S.hb.find(x => x.id == e.target.dataset.hn); if (h && e.target.value.trim()) { h.n = e.target.value.trim(); applyCfg(); save(); render(); } return; }
       if (e.target.dataset.rt) { const r = S.rem.find(x => x.id == e.target.dataset.rt); if (r) { r.t = e.target.value; save(); } return; }
       if (e.target.id == "hd") { V.hdv = e.target.value; renderOv(); return; }
