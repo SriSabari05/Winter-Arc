@@ -1126,9 +1126,9 @@
     }
 
     .nplus {
-      width: 44px;
-      height: 44px;
-      border-radius: 18px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
       border: 0;
       background: var(--ac);
       color: #fff;
@@ -1136,7 +1136,7 @@
       place-items: center;
       margin: 0 4px;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(217, 93, 57, .34);
+      box-shadow: 0 6px 18px rgba(0, 122, 255, .36);
       transition: transform .12s;
       flex: none;
     }
@@ -1684,6 +1684,111 @@
       scrollbar-width: none;
     }
     .page-strip::-webkit-scrollbar { display: none; }
+
+    /* Image 1 Hero Ring & Cadence */
+    .ios-hero-flex {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .ios-ring-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      flex: none;
+    }
+    .ios-ring-mid {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .ios-ring-pct {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -.02em;
+    }
+    .ios-ring-den {
+      font-size: 11px;
+      color: var(--mu);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+    .ios-cad7 {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 7px;
+      margin-top: 10px;
+    }
+    .ios-cad-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 600;
+    }
+    .ios-cad-bar {
+      width: 100%;
+      height: 30px;
+      border-radius: 7px;
+      background: var(--sf2);
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .ios-cad-bar i {
+      display: block;
+      width: 100%;
+      border-radius: 7px;
+    }
+
+    /* Image 2 Straight Ticket Rows */
+    .tkt-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .tkt-left {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .tkt-amt {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      text-align: right;
+      white-space: nowrap;
+      flex: none;
+      min-width: 82px;
+    }
+    .ios-lg-hdr {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 2px 2px 12px;
+    }
+    .ios-lg-hdr h1 {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+    .ios-lg-hdr span {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--mu);
+    }
   </style>
 </head>
 
@@ -1722,13 +1827,6 @@
           <span class="hdot"></span>
           <span id="htxt">Active</span>
         </button>
-        <button class="hb" data-a="ai" title="AI Coach &amp; Insights" style="padding:0;width:34px">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path
-              d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z" />
-          </svg>
-        </button>
         <button class="hb" data-a="rm" title="Custom Notifications" style="padding:0;width:34px">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
             stroke-linecap="round" stroke-linejoin="round">
@@ -1751,7 +1849,7 @@
   <nav id="nav"></nav>
 
   <script>
-    const APP_VERSION = "2.2.0";
+    const APP_VERSION = "2.3.0";
     const UPDATE_URL = "https://raw.githubusercontent.com/SriSabari05/Winter-Arc/main/version.json";
     const PAL = ["#D95D39", "#287D56", "#2E6F9E", "#B87A14", "#7C6BA8", "#5B7C70"];
     const BASE = [
@@ -1793,7 +1891,7 @@
       tab: "home",
       logSub: "journal",
       ps: "rev",
-      rc: "day",
+      rc: "all",
       fc: "day",
       tpl: "Morning Intent",
       mood: 3,
@@ -2505,31 +2603,33 @@
         const ws = curWeek();
         const cad = Array.from({ length: 7 }, (_, i) => {
           const d = add(ws, i), n = dueN(d), p = n && d <= t ? Math.round(doneDueN(d) / n * 100) : 0;
-          return `<div class="cad-col"><div class="cad-bar"><i style="height:${d <= t ? Math.max(14, p) : 0}%;background:${d === t ? "var(--ac)" : p === 100 ? "var(--ok)" : "var(--tx)"}"></i></div><span style="color:${d === t ? "var(--ac)" : "var(--mu)"}">${"MTWTFSS"[i]}</span></div>`;
+          const barH = d <= t ? Math.max(22, p) : 0;
+          const col = d === t ? "#FF5E3A" : "var(--ok)";
+          return `<div class="ios-cad-col"><div class="ios-cad-bar"><i style="height:${barH}%;background:${col}"></i></div><span style="color:${d === t ? "#FF5E3A" : "var(--mu)"}">${"MTWTFSS"[i]}</span></div>`;
         }).join("");
 
-        const cells75 = S.homeMap ? `<div class="map75">${Array.from({ length: TOTAL }, (_, i) => `<i class="${i + 1 === d0 && dn >= 1 && dn <= TOTAL ? "td" : ""}" style="background:${stCol(add(START, i), d0, i + 1)}"></i>`).join("")}</div>` : "";
-
-        const hero = `<div class="card">
-      <div class="hero-top">
-        ${precisionDial(dn, TOTAL)}
-        <div class="hero-right">
-          <div class="hero-row1">
-            <span class="lbl">${new Date().toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" })}</span>
-            <span class="badge-ok">${bs}D STREAK</span>
+        const ringR = 38, ringC = 2 * Math.PI * ringR, ringOff = ringC - (pct / 100) * ringC;
+        const hero = `<div class="card" style="padding:18px">
+      <div class="ios-hero-flex">
+        <div class="ios-ring-wrap">
+          <svg width="96" height="96" viewBox="0 0 96 96">
+            <circle cx="48" cy="48" r="${ringR}" fill="none" stroke="var(--sf2)" stroke-width="9"/>
+            <circle cx="48" cy="48" r="${ringR}" fill="none" stroke="#FF5E3A" stroke-width="9"
+              stroke-linecap="round" stroke-dasharray="${ringC.toFixed(1)}" stroke-dashoffset="${ringOff.toFixed(1)}" transform="rotate(-90 48 48)"/>
+          </svg>
+          <div class="ios-ring-mid">
+            <span class="ios-ring-pct">${pct}%</span>
+            <span class="ios-ring-den">${dnN}/${totN}</span>
           </div>
-          <div class="hero-pct">
-            <b style="color:${pct === 100 ? "var(--ok)" : "var(--tx)"}">${pct}%</b>
-            <span>${dnN} of ${totN} complete</span>
+        </div>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+            <span class="lbl">WEEKLY CADENCE</span>
+            <span style="font-size:11px;font-weight:800;color:var(--ok);letter-spacing:.03em;white-space:nowrap">${bs}D STREAK</span>
           </div>
-          <div class="cadence">${cad}</div>
+          <div class="ios-cad7">${cad}</div>
         </div>
       </div>
-      <div class="hero-foot">
-        <button class="mantra-btn" data-a="tbo">"${esc(S.mantra)}"</button>
-        <button class="ghost" data-a="hm">${S.homeMap ? "Hide map" : TOTAL + "d Map"}</button>
-      </div>
-      ${cells75}
     </div>`;
 
         const holBanner = isHol(t) ? `<div class="card" style="background:var(--ices);border-color:var(--ice);color:var(--ice);padding:12px 14px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px"><b>Holiday active</b> · Streaks protected today</span><button class="ghost" style="border-color:var(--ice);color:var(--ice)" data-a="hp">Manage</button></div>` : "";
@@ -2624,132 +2724,88 @@
       <button class="ghost" data-a="bk">Save JSON</button>
     </div>` : "";
 
-        const aiSnap = aiSnapshot();
-        const aiCard = S.aiHide === t ? "" : `<div class="card" style="padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-color:var(--bd)">
-      <div style="flex:1;min-width:0;cursor:pointer" data-a="ai">
-        <div style="display:flex;align-items:center;gap:8px">
-          <span class="lbl" style="color:var(--ac)">✦ Gemini Coach</span>
-          <span class="mono" style="font-size:10px;font-weight:700;color:${aiSnap.score >= 75 ? "var(--ok)" : aiSnap.score >= 45 ? "var(--tx)" : "var(--ac)"}">${aiSnap.score}/100 · ${aiSnap.status}</span>
-        </div>
-        <div style="font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px">${esc(aiSnap.tip)}</div>
-      </div>
-      <div style="display:flex;gap:6px;flex:none">
-        <button class="ghost" style="border-color:var(--ac);color:var(--ac)" data-a="ai">Ask</button>
-        <button class="del-x" data-a="aihide" title="Hide for today">×</button>
-      </div>
-    </div>`;
-
-        return updCard + hero + holBanner + aiCard + quickRow + foodCard + `<div class="sec-hdr"><span class="lbl">Daily Protocol · ${dnN}/${totN}</span><button class="ghost" data-a="hnew">+ Protocol</button></div><div class="hab-list">${habs}</div>` + priCard + bkCard;
+        return updCard + hero + holBanner + quickRow + foodCard + `<div class="sec-hdr"><span class="lbl">Daily Protocol · ${dnN}/${totN}</span><button class="ghost" data-a="hnew">+ Protocol</button></div><div class="hab-list">${habs}</div>` + priCard + bkCard;
       },
 
       money() {
-        const t = today(), d = V.rd || t, rc = V.rc || "day", wk = rc == "week", mo = rc == "month", all = rc == "all";
+        const t = today(), d = V.rd || t, rc = V.rc || "all", wk = rc == "week", mo = rc == "month", all = rc == "all";
         const from = all ? "0000-01-01" : mo ? d.slice(0, 8) + "01" : wk ? mon(d) : d;
         const to = all ? "9999-12-31" : mo ? iso(new Date(+d.slice(0, 4), +d.slice(5, 7), 0)) : wk ? add(from, 6) : d;
         const sg = x => x.t == "Income" ? x.a : -x.a;
         const sm = (L, ty) => L.filter(x => x.t == ty).reduce((a, x) => a + x.a, 0);
         const before = f => (S.ob || 0) + S.tx.filter(x => x.d < f).reduce((a, x) => a + sg(x), 0);
         const bal = before("9999-12-31"), L = S.tx.filter(x => x.d >= from && x.d <= to);
-        const inc = sm(L, "Income"), ex = sm(L, "Expense"), inv = sm(L, "Investment"), open = all ? (S.ob || 0) : before(from), close = open + inc - ex - inv;
+        const inc = sm(L, "Income"), ex = sm(L, "Expense") + sm(L, "Investment"), open = all ? (S.ob || 0) : before(from), close = open + inc - ex;
 
-        const pf = all ? null : mo ? iso(new Date(+d.slice(0, 4), +d.slice(5, 7) - 2, 1)) : add(from, wk ? -7 : -1);
-        const pt = all ? null : mo ? iso(new Date(+d.slice(0, 4), +d.slice(5, 7) - 1, 0)) : add(from, -1);
-        const pe = pf ? sm(S.tx.filter(x => x.d >= pf && x.d <= pt), "Expense") : 0;
-        const chg = !all && pe ? Math.round((ex - pe) / pe * 100) : null;
+        const icIncome = `<svg width="28" height="28" viewBox="0 0 37 36" fill="none"><path d="M0 18a18.19 18 0 1 0 36.38 0A18.19 18 0 1 0 0 18z" fill="#34C759" fill-opacity=".16"/><path d="M18.19 11v14M22.23 21l-4.04 4M14.15 21l4.04 4" stroke="#34C759" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+        const icExpense = `<svg width="28" height="28" viewBox="0 0 37 36" fill="none"><path d="M.38 18a18.19 18 0 1 0 36.38 0A18.19 18 0 1 0 .38 18z" fill="#FF3B30" fill-opacity=".16"/><path d="M18.57 25V11M14.53 15l4.04-4M22.61 15l-4.04-4" stroke="#FF3B30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
-        const cat = {}; L.filter(x => x.t == "Expense").forEach(x => cat[x.c] = (cat[x.c] || 0) + x.a);
-        const catList = Object.entries(cat).sort((a, b) => b[1] - a);
-        const expItems = L.filter(x => x.t == "Expense");
+        const hdr = `<div class="ios-lg-hdr"><h1>Expenses</h1><span>Ticket Ledger</span></div>`;
 
-        const icIncome = `<svg class="exp-stat-ico" width="32" height="32" viewBox="0 0 37 36" fill="none"><path d="M0 18a18.19 18 0 1 0 36.38 0A18.19 18 0 1 0 0 18z" fill="#6FCF97" fill-opacity=".15"/><path d="M18.19 11v14M22.23 21l-4.04 4M14.15 21l4.04 4" stroke="#6FCF97" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-        const icExpense = `<svg class="exp-stat-ico" width="32" height="32" viewBox="0 0 37 36" fill="none"><path d="M.38 18a18.19 18 0 1 0 36.38 0A18.19 18 0 1 0 .38 18z" fill="#EB5757" fill-opacity=".15"/><path d="M18.57 25V11M14.53 15l4.04-4M22.61 15l-4.04-4" stroke="#EB5757" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-
-        const topSummary = `<div class="expenso" style="margin-bottom:0;padding-bottom:8px;min-height:0">
-      <div class="exp-card exp-bal" style="height:104px" data-a="eb">
-        <div class="exp-over">Total Balance (Tap to Edit)</div>
-        <div class="exp-bal-val" style="margin-top:8px">${m(bal)}</div>
-      </div>
-      ${V.eb ? `<div class="exp-card" style="padding:12px;margin-bottom:8px">
-        <div class="exp-over" style="margin-bottom:6px">Set Actual Balance</div>
-        <div style="display:flex;gap:8px"><input id="ob" type="number" inputmode="decimal" placeholder="${CUR} 0" style="margin:0"><button class="exp-pill act" style="padding:0 14px" data-a="sb">Set</button></div>
-      </div>` : ""}
-      <div class="exp-grid" style="margin-bottom:10px">
-        <div class="exp-card exp-stat" style="height:104px">
-          ${icIncome}
-          <div>
-            <div class="exp-over">Income</div>
-            <div class="exp-stat-val" style="margin-top:4px;color:var(--exp-inc)">+${m(inc)}</div>
-          </div>
+        const balCard = `<div class="card" style="text-align:center;padding:20px 16px;margin-bottom:10px;cursor:pointer" data-a="eb">
+          <div class="lbl">TOTAL BALANCE</div>
+          <div class="mono" style="font-size:30px;font-weight:800;margin-top:6px;letter-spacing:-.02em">${m(bal)}</div>
         </div>
-        <div class="exp-card exp-stat" style="height:104px">
-          ${icExpense}
-          <div>
-            <div class="exp-over">Spend</div>
-            <div class="exp-stat-val" style="margin-top:4px;color:var(--exp-exp)">−${m(ex)}</div>
+        ${V.eb ? `<div class="card" style="padding:12px;margin-bottom:10px">
+          <div class="lbl" style="margin-bottom:6px">Set Actual Balance</div>
+          <div style="display:flex;gap:8px"><input id="ob" type="number" inputmode="decimal" placeholder="${CUR} 0" style="margin:0"><button class="btn btn-ac" style="width:auto;padding:0 16px" data-a="sb">Set</button></div>
+        </div>` : ""}`;
+
+        const statRow = `<div class="grid2" style="margin-bottom:12px">
+          <div class="card" style="margin:0;padding:14px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="lbl">INCOME</span>
+              ${icIncome}
+            </div>
+            <div class="mono" style="font-size:17px;font-weight:800;margin-top:10px;color:var(--ok)">+${m(inc)}</div>
           </div>
-        </div>
-      </div>
-    </div>`;
+          <div class="card" style="margin:0;padding:14px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="lbl">SPEND</span>
+              ${icExpense}
+            </div>
+            <div class="mono" style="font-size:17px;font-weight:800;margin-top:10px;color:var(--no)">−${m(ex)}</div>
+          </div>
+        </div>`;
 
-        const segPeriod = `<div class="seg">
-      ${[["day", "Daily"], ["week", "Weekly"], ["month", "Monthly"], ["all", "All"]].map(([k, n]) => `<button class="${rc == k ? "act" : ""}" data-a="rc" data-id="${k}">${n}</button>`).join("")}
-    </div>`;
+        const segPeriod = `<div class="seg" style="margin-bottom:12px">
+          ${[["all", "All"], ["day", "Daily"], ["week", "Weekly"], ["month", "Monthly"]].map(([k, n]) => `<button class="${rc == k ? "act" : ""}" data-a="rc" data-id="${k}">${n}</button>`).join("")}
+        </div>`;
 
-        const sawTop = `<svg class="bill-edge" viewBox="0 0 360 8" preserveAspectRatio="none"><path d="M0 8 L9 0 L18 8 L27 0 L36 8 L45 0 L54 8 L63 0 L72 8 L81 0 L90 8 L99 0 L108 8 L117 0 L126 8 L135 0 L144 8 L153 0 L162 8 L171 0 L180 8 L189 0 L198 8 L207 0 L216 8 L225 0 L234 8 L243 0 L252 8 L261 0 L270 8 L279 0 L288 8 L297 0 L306 8 L315 0 L324 8 L333 0 L342 8 L351 0 L360 8 Z" fill="var(--sf)" stroke="var(--bd)" stroke-width="1"/></svg>`;
-        const sawBot = `<svg class="bill-edge" viewBox="0 0 360 8" preserveAspectRatio="none"><path d="M0 0 L9 8 L18 0 L27 8 L36 0 L45 8 L54 0 L63 8 L72 0 L81 8 L90 0 L99 8 L108 0 L117 8 L126 0 L135 8 L144 0 L153 8 L162 0 L171 8 L180 0 L189 8 L198 0 L207 8 L216 0 L225 8 L234 0 L243 8 L252 0 L261 8 L270 0 L279 8 L288 0 L297 8 L306 0 L315 8 L324 0 L333 8 L342 0 L351 8 L360 0 Z" fill="var(--sf)" stroke="var(--bd)" stroke-width="1"/></svg>`;
-        const periodLabel = all ? "ALL ENTRIES" : mo ? from.slice(0, 7) : wk ? from.slice(5) + " → " + to.slice(5) : (from === t ? from + " · TODAY" : from);
+        const sawTop = `<svg class="bill-edge" viewBox="0 0 360 8" preserveAspectRatio="none"><path d="M0 8 L9 0 L18 8 L27 0 L36 8 L45 0 L54 8 L63 0 L72 8 L81 0 L90 8 L99 0 L108 8 L117 0 L126 8 L135 0 L144 8 L153 0 L162 8 L171 0 L180 8 L189 0 L198 8 L207 0 L216 8 L225 0 L234 8 L243 0 L252 8 L261 0 L270 8 L279 0 L288 8 L297 0 L306 8 L315 0 L324 8 L333 0 L342 8 L351 0 L360 8 Z" fill="var(--sf)"/></svg>`;
+        const sawBot = `<svg class="bill-edge" viewBox="0 0 360 8" preserveAspectRatio="none"><path d="M0 0 L9 8 L18 0 L27 8 L36 0 L45 8 L54 0 L63 8 L72 0 L81 8 L90 0 L99 8 L108 0 L117 8 L126 0 L135 8 L144 0 L153 8 L162 0 L171 8 L180 0 L189 8 L198 0 L207 8 L216 0 L225 8 L234 0 L243 8 L252 0 L261 8 L270 0 L279 8 L288 0 L297 8 L306 0 L315 8 L324 0 L333 8 L342 0 L351 8 L360 0 Z" fill="var(--sf)"/></svg>`;
+        const periodTag = all ? "ALL TICKET" : mo ? "MONTHLY · " + from.slice(0, 7) : wk ? "WEEKLY · " + from.slice(5) : "DAILY · " + (from === t ? "TODAY" : from);
 
         const ticket = `<div class="bill-wrap">
-      ${sawTop}
-      <div class="bill-body">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <div>
-            <div class="lbl">ARC EXPENSE TICKET</div>
-            <div class="mono" style="font-size:12px;font-weight:700;margin-top:2px">${all ? "FULL" : mo ? "MONTHLY" : wk ? "WEEKLY" : "DAILY"} TICKET · ${periodLabel}</div>
+          ${sawTop}
+          <div class="bill-body" style="border:0;background:var(--sf);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%)">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div class="lbl">ARC EXPENSE TICKET</div>
+                <div class="mono" style="font-size:12px;font-weight:700;margin-top:2px">${periodTag} · ${L.length} ITEM${L.length == 1 ? "" : "S"}</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px">
+                ${!all ? `<button class="step-btn" data-a="rs" data-id="-1">‹</button><button class="step-btn" data-a="rs" data-id="1">›</button>` : `<span class="lbl">USE + BELOW</span>`}
+              </div>
+            </div>
+            <div class="bill-div"></div>
+            <div class="tkt-row" style="padding:0 0 6px;cursor:default"><span class="lbl">ITEM / SUBCATEGORY</span><span class="lbl" style="text-align:right;min-width:82px">AMOUNT</span></div>
+            ${L.length ? L.slice().reverse().map(x => `<div class="tkt-row" data-a="edtx" data-id="${x.id}">
+              <span class="tkt-left"><b>${esc(x.n || x.c)}</b> <span style="font-size:11px;color:var(--mu)">[${esc(x.c)}]</span></span>
+              <span class="tkt-amt" style="color:${x.t == "Income" ? "var(--ok)" : "var(--no)"}">${x.t == "Income" ? "+" : "−"}${m(x.a)}</span>
+            </div>`).join("") : `<div class="mono" style="font-size:11px;color:var(--mu);text-align:center;padding:14px 0">NO TRANSACTIONS ON THIS TICKET</div>`}
+            <div class="bill-div"></div>
+            <div class="mono" style="font-size:11px;line-height:1.95">
+              <div style="display:flex;justify-content:space-between;color:var(--mu)"><span>OPENING BAL</span><span style="text-align:right;min-width:82px">${m(open)}</span></div>
+              <div style="display:flex;justify-content:space-between;color:var(--ok)"><span>+ INCOME</span><span style="text-align:right;min-width:82px">+${m(inc)}</span></div>
+              <div style="display:flex;justify-content:space-between;color:var(--no)"><span>− SPEND</span><span style="text-align:right;min-width:82px">−${m(ex)}</span></div>
+              <div style="border-top:1px solid var(--bds);margin-top:6px;padding-top:6px;display:flex;justify-content:space-between;font-size:13px;font-weight:800"><span>CLOSING BAL</span><span style="text-align:right;min-width:82px">${m(close)}</span></div>
+            </div>
           </div>
-          <div style="display:flex;gap:4px">
-            ${!all ? `<button class="step-btn" data-a="rs" data-id="-1">‹</button><button class="step-btn" data-a="rs" data-id="1">›</button>` : ""}
-            <button class="ghost" data-a="qadd" data-id="expense">+ Entry</button>
-          </div>
-        </div>
-        <div class="bill-div"></div>
-        <div class="bill-row" style="padding:0 0 4px"><span class="lbl">ITEM / SUBCATEGORY</span><span class="lbl">AMOUNT</span></div>
-        ${L.length ? L.slice().reverse().map(x => `<div class="bill-row" style="gap:6px">
-          <span class="left" style="cursor:pointer" data-a="edtx" data-id="${x.id}"><span class="nm">${esc(x.n || x.c)}</span><span class="cat">[${esc(x.c)}]</span></span>
-          <span class="amt" style="color:${x.t == "Income" ? "var(--ok)" : x.t == "Investment" ? "var(--ice)" : "var(--tx)"}">${x.t == "Income" ? "+" : "−"}${m(x.a)}</span>
-          <button class="del-x" data-a="del" data-id="${x.id}" title="Delete">×</button>
-        </div>`).join("") : `<div class="mono" style="font-size:11px;color:var(--mu);text-align:center;padding:12px 0">NO TRANSACTIONS ON THIS TICKET</div>`}
-        ${catList.length ? `<div class="bill-div"></div>` + catList.map(([c, v]) => {
-          const w = Math.round(v / Math.max(1, ex) * 100);
-          return `<div style="display:flex;align-items:center;gap:8px;margin:4px 0" class="mono">
-            <span style="width:74px;font-size:10px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(c).toUpperCase()}</span>
-            <div class="bar-track" style="flex:1;height:4px"><div class="bar-fill" style="width:${w}%;background:var(--tx)"></div></div>
-            <span style="width:62px;text-align:right;font-size:10px">${m(v)}</span>
-          </div>`;
-        }).join("") : ""}
-        <div class="bill-div"></div>
-        <div class="mono" style="font-size:11px;line-height:1.85">
-          <div style="display:flex;justify-content:space-between;color:var(--mu)"><span>OPENING BAL</span><span>${m(open)}</span></div>
-          ${inc > 0 ? `<div style="display:flex;justify-content:space-between;color:var(--ok)"><span>+ INCOME</span><span>+${m(inc)}</span></div>` : ""}
-          <div style="display:flex;justify-content:space-between;color:var(--no)"><span>− SPEND (${expItems.length} item${expItems.length == 1 ? "" : "s"})</span><span>−${m(ex)}</span></div>
-          ${inv > 0 ? `<div style="display:flex;justify-content:space-between;color:var(--ice)"><span>− INVESTED</span><span>−${m(inv)}</span></div>` : ""}
-          <div style="border-top:1px solid var(--bds);margin-top:6px;padding-top:6px;display:flex;justify-content:space-between;font-size:13px;font-weight:700"><span>CLOSING BAL</span><span>${m(close)}</span></div>
-          ${chg !== null ? `<div style="font-size:10px;margin-top:2px;color:${chg > 0 ? "var(--no)" : "var(--ok)"}">${chg >= 0 ? "▲" : "▼"} ${Math.abs(chg)}% VS PREVIOUS ${mo ? "MONTH" : wk ? "WEEK" : "DAY"}</div>` : ""}
-        </div>
-      </div>
-      ${sawBot}
-    </div>`;
+          ${sawBot}
+        </div>`;
 
-        const repBar = `<div class="card" style="padding:12px 14px;display:flex;justify-content:space-between;align-items:center">
-      <div><div style="font-size:13px;font-weight:600">Repeating Bills &amp; Income</div><div class="lbl" style="margin-top:2px">${(S.rec || []).filter(r => r.on).length} active on autopilot</div></div>
-      <button class="ghost" data-a="rpo">Manage</button>
-    </div>`;
-
-        const fab = `<button class="exp-fab" data-a="qadd" data-id="expense" title="Add Spend or Income">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-    </button>`;
-
-        return topSummary + segPeriod + ticket + repBar + fab;
+        return hdr + balCard + statRow + segPeriod + ticket;
       },
 
       log() {
@@ -2946,7 +3002,8 @@
         <input id="note" placeholder="Note (e.g. ${V.tt == "Income" ? "Salary" : "Coffee"})" value="${tx ? esc(tx.n || "") : esc(V.cNote || "")}">
       </div>
       <input id="ed" type="date" value="${tx ? tx.d : t}">
-      <button class="btn btn-ac" data-a="addtx">${tx ? "Update Entry" : "Save to Ticket"}</button></div>`;
+      <button class="btn btn-ac" data-a="addtx">${tx ? "Update Entry" : "Save to Ticket"}</button>
+      ${tx ? `<button class="ghost" style="width:100%;margin-top:8px;color:var(--no);border-color:var(--no)" data-a="deltx" data-id="${tx.id}">Delete Entry</button>` : ""}</div>`;
         } else if (cp === "meal") {
           const recent = [...new Set((S.fd || []).slice().reverse().map(x => x.n))].slice(0, 6);
           body = `<div class="cap-swap">
@@ -2982,7 +3039,6 @@
       </div>
       <div class="mi" data-a="th"><span>Theme</span><span class="lbl">${(S.th || "light").toUpperCase()}</span></div>
       <div class="mi" data-a="cfo"><span>Habits, Budget Caps &amp; Currency</span><span class="lbl">${H.length} habits →</span></div>
-      <div class="mi" data-a="ai"><span>✦ Google Gemini Coach</span><span class="lbl">${S.aiCfg && S.aiCfg.key ? "CONNECTED" : "OFFLINE"} →</span></div>
       <div class="mi" data-a="rm"><span>Notifications &amp; Custom Alerts</span><span class="lbl">${S.rem.filter(r => r.on).length} on →</span></div>
       <div class="mi" data-a="exp"><span>Export Excel Report (.xlsx)</span><span class="lbl">Multi-sheet</span></div>
       <div class="mi" data-a="bk"><span>Backup Data (JSON)</span><span class="lbl">Offline</span></div>
@@ -3032,43 +3088,6 @@
       <div class="lbl">Currency Symbol</div><select id="cu">${["₹", "$", "€", "£", "¥", "AED ", "Rs "].map(c => `<option ${c == CUR ? "selected" : ""}>${c}</option>`).join("")}</select>
       <div class="lbl">Restore Backup (Paste JSON)</div><textarea id="rj" rows="2" class="mono" style="font-size:11px"></textarea>
       <div style="display:flex;gap:8px"><button class="ghost" data-a="rst">Restore JSON</button><button class="btn" style="flex:1" data-a="savecfg">Save Settings</button></div>
-    `);
-      } else if (V.sh === "ai") {
-        const snap = aiSnapshot(), msgs = S.aiChat || [];
-        const chips = ["Daily Review", "Spending Audit", "Weakest Habit", "Meal & Water Guide", "7-Day Plan"];
-        const cfg = S.aiCfg || {};
-        const cfgOpen = !!V.aiCfgOpen;
-        setBox("✦ Google Gemini Coach", cfg.key ? "Connected to Gemini" : "Offline Preview · Connect Gemini", `
-      <div class="card" style="padding:11px 12px;margin-bottom:10px;background:var(--bg)">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-          <span class="lbl">Today's Snapshot</span>
-          <span class="badge-ok" style="${snap.score < 75 ? "background:var(--acs);color:var(--ac)" : ""}">${snap.score}/100 · ${snap.status}</span>
-        </div>
-        <div style="font-size:12px;color:var(--tx);line-height:1.4">${esc(snap.tip)}</div>
-        ${snap.warns.length ? `<div style="font-size:11px;color:var(--mu);margin-top:4px">${snap.warns.slice(0, 2).map(w => "• " + esc(w)).join("<br>")}</div>` : ""}
-      </div>
-      <div class="ai-chips">
-        ${chips.map(c => `<button class="ghost" data-a="aiq" data-id="${esc(c)}">${esc(c)}</button>`).join("")}
-      </div>
-      <div class="ai-msgs" id="aimsgs">
-        ${msgs.length ? msgs.map(x => `<div class="ai-msg ${x.r}">${esc(x.t)}</div>`).join("") : `<div class="ai-msg a">Ask me about your habits, spending, meals, water, or weekly points. Tap "Connect Gemini" below to link your Google Gemini API key.</div>`}
-        ${V.aiBusy ? `<div class="ai-msg a" style="color:var(--mu)">Thinking…</div>` : ""}
-      </div>
-      <div class="ai-inp">
-        <input id="ai-in" placeholder="Ask Google Gemini Coach…" value="${esc(V.aiDraft || "")}">
-        <button class="btn btn-ac" style="width:auto;padding:10px 14px;flex:none" data-a="aisend">Send</button>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
-        <button class="ghost" data-a="aicfg">${cfgOpen ? "Hide Gemini Setup" : (cfg.key ? "✓ Gemini Connected" : "⚙ Connect Gemini")}</button>
-        ${msgs.length ? `<button class="ghost" data-a="aiclr" style="color:var(--no)">Clear Chat</button>` : ""}
-      </div>
-      ${cfgOpen ? `<div class="card" style="margin-top:10px;padding:11px 12px;background:var(--bg)">
-        <div class="lbl">Google Gemini Model</div>
-        <select id="ai-mod">${["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"].map(m0 => `<option ${(cfg.model || "gemini-2.5-flash") === m0 ? "selected" : ""}>${m0}</option>`).join("")}</select>
-        <div class="lbl">Gemini API Key (stored locally only)</div>
-        <input id="ai-key" type="password" placeholder="AIza..." value="${esc(cfg.key || "")}">
-        <button class="btn" data-a="aisavecfg">Save Gemini Connection</button>
-      </div>` : ""}
     `);
       } else if (V.sh === "hp") {
         const d = V.hdv || today(), h = S.hol[d], R = ["Rest", "Travel", "Sick", "Festival", "Other"], cr = V.hr || (h && h.r) || "Rest";
@@ -3556,16 +3575,7 @@
         return;
       }
       else if (a == "rtg") { const r = S.rem.find(x => x.id == id); if (r) { r.on = !r.on; save(); } }
-      else if (a == "ai") { V.sh = "ai"; }
-      else if (a == "aihide") { S.aiHide = today(); save(); }
-      else if (a == "aiq") { aiSend(id); return; }
-      else if (a == "aisend") { const el = g("ai-in"); aiSend(el ? el.value : ""); return; }
-      else if (a == "aiclr") { S.aiChat = []; save(); renderOv(); toast("Chat cleared"); return; }
-      else if (a == "aicfg") { V.aiCfgOpen = !V.aiCfgOpen; renderOv(); return; }
-      else if (a == "aisavecfg") {
-        S.aiCfg = { model: (g("ai-mod").value || "gemini-2.5-flash").trim(), key: (g("ai-key").value || "").trim() };
-        save(); V.aiCfgOpen = false; renderOv(); toast(S.aiCfg.key ? "Google Gemini connected" : "Using offline preview"); return;
-      }
+      else if (a == "deltx") { S.tx = S.tx.filter(t => t.id != id); V.em = null; V.sh = null; save(); toast("Entry deleted"); }
       else if (a == "fmt") { V.fm = id; if (g("fm")) g("fm").value = id; }
       else if (a == "archsess") {
         if (archiveIfCompleted(true)) { save(); toast("Session archived to Completed list"); }

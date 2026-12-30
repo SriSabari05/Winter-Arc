@@ -1,6 +1,6 @@
 {
-  "version": "2.2.0",
-  "notes": "iOS Liquid Glass transparent UI, full-page 3D flipping Diary Log, and unified Quick Capture (+).",
-  "apkUrl": "https://github.com/SriSabari05/Winter-Arc/raw/main/release/arc-v2.2.0.apk",
-  "url": "https://github.com/SriSabari05/Winter-Arc/raw/main/release/arc-v2.2.0.apk"
+  "version": "2.3.0",
+  "notes": "Removed Gemini/ARC Coach, redesigned Today hero ring + weekly cadence, exact iOS Ticket Expenses with straight aligned amounts, and full iOS tab bar style.",
+  "apkUrl": "https://github.com/SriSabari05/Winter-Arc/raw/main/release/arc-v2.3.0.apk",
+  "url": "https://github.com/SriSabari05/Winter-Arc/raw/main/release/arc-v2.3.0.apk"
 }
